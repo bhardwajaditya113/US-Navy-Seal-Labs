@@ -41,7 +41,7 @@ jobs:
       if: steps.check_composer.outputs.has_composer == 'true'
       working-directory: ${{ env.APP_PATH }}
       run: |
-        composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+        composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-scripts
 
     - name: Create .env file
       working-directory: ${{ env.APP_PATH }}
