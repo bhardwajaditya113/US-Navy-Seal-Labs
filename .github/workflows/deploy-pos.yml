@@ -86,11 +86,15 @@ jobs:
         cd ${{ env.APP_PATH }}
         zip -r ${{ github.workspace }}/deploy.zip . -x "*.git*" "tests/*" "node_modules/*"
 
+    - name: Azure Login
+      uses: azure/login@v1
+      with:
+        creds: ${{ secrets.AZURE_CREDENTIALS }}
+
     - name: Deploy to Azure Web App
       uses: azure/webapps-deploy@v2
       with:
         app-name: ${{ env.AZURE_WEBAPP_NAME }}
-        publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE_POS }}
         package: deploy.zip
 
     - name: Run Database Migrations
