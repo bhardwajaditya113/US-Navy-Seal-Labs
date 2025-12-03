@@ -76,7 +76,7 @@ jobs:
 
     - name: Create deployment package
       run: |
-        cd ${{ env.APP_PATH }}
+        cd "${{ env.APP_PATH }}"
         zip -r ${{ github.workspace }}/deploy.zip . -x "*.git*" "tests/*" "node_modules/*" "deploy.sh" ".deployment"
 
     - name: Azure Login
