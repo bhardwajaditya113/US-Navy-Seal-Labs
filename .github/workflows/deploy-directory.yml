@@ -4,14 +4,14 @@ on:
   push:
     branches: [ main, master ]
     paths:
-      - 'directory_listing_website/directory_listing_website/source code/**'
+      - 'directory_listing_website/source code/**'
       - '.github/workflows/deploy-directory.yml'
   workflow_dispatch:
 
 env:
   AZURE_WEBAPP_NAME: infinityloop-directory
   PHP_VERSION: '8.2'
-  APP_PATH: 'directory_listing_website/directory_listing_website/source code'
+  APP_PATH: 'directory_listing_website/source code'
 
 jobs:
   build-and-deploy:

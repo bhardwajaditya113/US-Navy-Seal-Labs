@@ -4,14 +4,14 @@ on:
   push:
     branches: [ main, master ]
     paths:
-      - 'job_portal/job_portal/source code/**'
+      - 'job_portal/source code/**'
       - '.github/workflows/deploy-jobs.yml'
   workflow_dispatch:
 
 env:
   AZURE_WEBAPP_NAME: infinityloop-jobs
   PHP_VERSION: '8.2'
-  APP_PATH: 'job_portal/job_portal/source code'
+  APP_PATH: 'job_portal/source code'
 
 jobs:
   build-and-deploy:

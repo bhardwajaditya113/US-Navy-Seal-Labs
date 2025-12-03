@@ -4,14 +4,14 @@ on:
   push:
     branches: [ main, master ]
     paths:
-      - 'lms_marketplace/source_code/source code/**'
+      - 'lms_marketplace/source code/**'
       - '.github/workflows/deploy-lms.yml'
   workflow_dispatch:
 
 env:
   AZURE_WEBAPP_NAME: infinityloop-lms
   PHP_VERSION: '8.2'
-  APP_PATH: 'lms_marketplace/source_code/source code'
+  APP_PATH: 'lms_marketplace/source code'
 
 jobs:
   build-and-deploy:

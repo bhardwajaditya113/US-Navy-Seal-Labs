@@ -4,14 +4,14 @@ on:
   push:
     branches: [ main, master ]
     paths:
-      - 'school_erp/ERPschool/**'
+      - 'school_erp/school/**'
       - '.github/workflows/deploy-school.yml'
   workflow_dispatch:
 
 env:
   AZURE_WEBAPP_NAME: infinityloop-school
   PHP_VERSION: '8.2'
-  APP_PATH: 'school_erp/ERPschool'
+  APP_PATH: 'school_erp/school'
 
 jobs:
   build-and-deploy:

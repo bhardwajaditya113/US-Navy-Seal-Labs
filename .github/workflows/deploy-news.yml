@@ -4,14 +4,14 @@ on:
   push:
     branches: [ main, master ]
     paths:
-      - 'news_portal/news_portal/**'
+      - 'news_portal/main_files/**'
       - '.github/workflows/deploy-news.yml'
   workflow_dispatch:
 
 env:
   AZURE_WEBAPP_NAME: infinityloop-news
   PHP_VERSION: '8.2'
-  APP_PATH: 'news_portal/news_portal'
+  APP_PATH: 'news_portal/main_files'
 
 jobs:
   build-and-deploy:

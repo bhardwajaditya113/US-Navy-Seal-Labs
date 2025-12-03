@@ -4,14 +4,14 @@ on:
   push:
     branches: [ main, master ]
     paths:
-      - 'pos_system/POS System/**'
+      - 'pos_system/pos/**'
       - '.github/workflows/deploy-pos.yml'
   workflow_dispatch:
 
 env:
   AZURE_WEBAPP_NAME: infinityloop-pos
   PHP_VERSION: '8.2'
-  APP_PATH: 'pos_system/POS System'
+  APP_PATH: 'pos_system/pos'
 
 jobs:
   build-and-deploy:
