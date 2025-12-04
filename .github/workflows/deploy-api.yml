@@ -23,37 +23,7 @@ jobs:
     - name: Prepare Laravel for Azure
       run: |
         cd "${{ env.APP_PATH }}"
-        # Copy server.php to root as index.php for Azure
         cp server.php index.php 2>/dev/null || true
-        # Create web.config for Azure if not exists
-        if [ ! -f "web.config" ]; then
-          cat > web.config << 'WEBCONFIG'
-<?xml version="1.0" encoding="UTF-8"?>
-<configuration>
-  <system.webServer>
-    <rewrite>
-      <rules>
-        <rule name="Imported Rule 1" stopProcessing="true">
-          <match url="^(.*)/$" ignoreCase="false" />
-          <conditions>
-            <add input="{REQUEST_FILENAME}" matchType="IsDirectory" ignoreCase="false" negate="true" />
-          </conditions>
-          <action type="Redirect" redirectType="Permanent" url="/{R:1}" />
-        </rule>
-        <rule name="Imported Rule 2" stopProcessing="true">
-          <match url="^" ignoreCase="false" />
-          <conditions>
-            <add input="{REQUEST_FILENAME}" matchType="IsDirectory" ignoreCase="false" negate="true" />
-            <add input="{REQUEST_FILENAME}" matchType="IsFile" ignoreCase="false" negate="true" />
-          </conditions>
-          <action type="Rewrite" url="index.php" />
-        </rule>
-      </rules>
-    </rewrite>
-  </system.webServer>
-</configuration>
-WEBCONFIG
-        fi
     
     - name: Create deployment package
       run: |
