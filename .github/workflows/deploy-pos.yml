@@ -1,4 +1,4 @@
-name: Deploy POS App
+﻿name: Deploy POS App
 
 on:
   push:
@@ -10,69 +10,15 @@ on:
 
 env:
   AZURE_WEBAPP_NAME: infinityloop-pos
-  PHP_VERSION: '8.2'
   APP_PATH: 'pos_system/pos'
 
 jobs:
-  build-and-deploy:
+  deploy:
     runs-on: ubuntu-latest
     
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
-
-    - name: Setup PHP
-      uses: shivammathur/setup-php@v2
-      with:
-        php-version: ${{ env.PHP_VERSION }}
-        extensions: mbstring, xml, ctype, iconv, intl, pdo, pdo_mysql, dom, filter, gd, json, mbstring, zip
-        coverage: none
-
-    - name: Check if Composer exists
-      id: check_composer
-      run: |
-        if [ -f "${{ env.APP_PATH }}/composer.json" ]; then
-          echo "has_composer=true" >> $GITHUB_OUTPUT
-        else
-          echo "has_composer=false" >> $GITHUB_OUTPUT
-        fi
-
-    - name: Install Composer dependencies
-      if: steps.check_composer.outputs.has_composer == 'true'
-      working-directory: ${{ env.APP_PATH }}
-      run: |
-        composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-scripts
-
-    - name: Create .env file
-      working-directory: ${{ env.APP_PATH }}
-      run: |
-        cat > .env << 'EOF'
-        APP_NAME=InfinityLoop
-        APP_ENV=production
-        APP_KEY=
-        APP_DEBUG=false
-        APP_URL=https://${{ env.AZURE_WEBAPP_NAME }}.azurewebsites.net
-
-        LOG_CHANNEL=stack
-        LOG_LEVEL=error
-
-        DB_CONNECTION=mysql
-        DB_HOST=${{ secrets.DB_HOST }}
-        DB_PORT=3306
-        DB_DATABASE=pos_system
-        DB_USERNAME=${{ secrets.DB_USERNAME }}
-        DB_PASSWORD=${{ secrets.DB_PASSWORD }}\n        DB_SSL_CA=/home/site/wwwroot/storage/app/ca-cert.pem
-
-        BROADCAST_DRIVER=log
-        CACHE_DRIVER=file
-        FILESYSTEM_DRIVER=local
-        QUEUE_CONNECTION=sync
-        SESSION_DRIVER=file
-        SESSION_LIFETIME=120
-        EOFg:cache
-          php artisan route:cache
-          php artisan view:cache
-        fi
 
     - name: Create deployment package
       run: |
@@ -89,9 +35,3 @@ jobs:
       with:
         app-name: ${{ env.AZURE_WEBAPP_NAME }}
         package: deploy.zip
-
-    - name: Run Database Migrations
-      run: |
-        echo "Database migrations should be run manually via Kudu console:"
-        echo "ssh to https://${{ env.AZURE_WEBAPP_NAME }}.scm.azurewebsites.net"
-        echo "Run: cd /home/site/wwwroot && php artisan migrate --force"
