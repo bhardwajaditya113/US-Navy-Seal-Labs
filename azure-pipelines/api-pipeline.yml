@@ -32,12 +32,12 @@ steps:
     replaceExistingArchive: true
   displayName: 'Create deployment package'
 
-- task: AzureCLI@2
+- task: AzureWebApp@1
   inputs:
     azureSubscription: '$(azureSubscription)'
-    scriptType: 'bash'
-    scriptLocation: 'inlineScript'
-    inlineScript: |
-      az webapp config appsettings set --name $(webAppName) --resource-group infinityloop-prod --settings SCM_DO_BUILD_DURING_DEPLOYMENT=false ENABLE_ORYX_BUILD=false
-      az webapp deployment source config-zip --resource-group infinityloop-prod --name $(webAppName) --src $(Build.ArtifactStagingDirectory)/api-app.zip
+    appType: 'webAppLinux'
+    appName: '$(webAppName)'
+    package: '$(Build.ArtifactStagingDirectory)/api-app.zip'
+    deploymentMethod: 'zipDeploy'
+    appSettings: '-SCM_DO_BUILD_DURING_DEPLOYMENT false -ENABLE_ORYX_BUILD false'
   displayName: 'Deploy to Azure Web App'
