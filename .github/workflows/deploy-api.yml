@@ -28,13 +28,8 @@ jobs:
     - name: Create deployment package
       run: |
         cd "${{ env.APP_PATH }}"
-        # Remove unnecessary files from vendor to reduce size
-        find vendor -type f -name "*.md" -delete 2>/dev/null || true
-        find vendor -type d -name "test*" -exec rm -rf {} + 2>/dev/null || true
-        find vendor -type d -name "Test*" -exec rm -rf {} + 2>/dev/null || true
-        find vendor -type d -name "doc*" -exec rm -rf {} + 2>/dev/null || true
-        # Create deployment package
-        zip -r ${{ github.workspace }}/deploy.zip . -x "*.git*" "tests/*" "node_modules/*" "deploy.sh" ".deployment" "deploy-azure.sh" "*.md" "phpunit.xml*"
+        # Exclude vendor folder - Azure will install via Oryx
+        zip -r ${{ github.workspace }}/deploy.zip . -x "*.git*" "tests/*" "node_modules/*" "vendor/*" "deploy.sh" ".deployment" "deploy-azure.sh"
 
     - name: Azure Login
       uses: azure/login@v1
