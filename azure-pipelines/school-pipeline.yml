@@ -4,7 +4,7 @@ trigger:
     - main
   paths:
     include:
-    - school_erp/ERPschool/**
+    - school_erp/school/**
 
 pool:
   vmImage: 'ubuntu-latest'
@@ -12,7 +12,7 @@ pool:
 variables:
   azureSubscription: 'Azure-ServiceConnection'
   webAppName: 'infinityloop-school'
-  appPath: 'school_erp/ERPschool'
+  appPath: 'school_erp/school'
 
 steps:
 - checkout: self
