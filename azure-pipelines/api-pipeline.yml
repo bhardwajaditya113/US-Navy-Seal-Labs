@@ -17,13 +17,13 @@ variables:
 
 steps:
 - checkout: self
+  fetchDepth: 0
+  lfs: true
 
 - script: |
-    echo "Checking path: $(System.DefaultWorkingDirectory)/$(appPath)"
-    ls -la "$(System.DefaultWorkingDirectory)/$(appPath)" || true
-    echo "Checking for vendor folder:"
-    ls -la "$(System.DefaultWorkingDirectory)/$(appPath)/vendor" | head -20 || true
     cd $(System.DefaultWorkingDirectory)/$(appPath)
+    echo "Installing Composer dependencies..."
+    php composer.phar install --no-dev --optimize-autoloader
     cp server.php index.php 2>/dev/null || true
   displayName: 'Prepare Laravel for Azure'
 
