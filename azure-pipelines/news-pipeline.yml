@@ -12,7 +12,7 @@ pool:
 variables:
   azureSubscription: 'Azure-ServiceConnection'
   webAppName: 'infinityloop-news'
-  appPath: 'news_portal/news_portal'
+  appPath: 'news_portal'
 
 steps:
 - checkout: self

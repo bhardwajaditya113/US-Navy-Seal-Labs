@@ -12,7 +12,7 @@ pool:
 variables:
   azureSubscription: 'Azure-ServiceConnection'
   webAppName: 'infinityloop-api'
-  appPath: 'company_website/company_website/Project/backend'
+  appPath: 'company_website/Project/backend'
 
 steps:
 - checkout: self

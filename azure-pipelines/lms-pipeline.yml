@@ -12,7 +12,7 @@ pool:
 variables:
   azureSubscription: 'Azure-ServiceConnection'
   webAppName: 'infinityloop-lms'
-  appPath: 'lms_marketplace/source_code/source code'
+  appPath: 'lms_marketplace/source code'
 
 steps:
 - checkout: self

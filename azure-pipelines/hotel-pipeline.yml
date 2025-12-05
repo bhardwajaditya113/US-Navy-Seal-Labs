@@ -12,7 +12,7 @@ pool:
 variables:
   azureSubscription: 'Azure-ServiceConnection'
   webAppName: 'infinityloop-hotel'
-  appPath: 'hotel_booking_reservation_system/hotel/hotel'
+  appPath: 'hotel_booking_reservation_system/hotel'
 
 steps:
 - checkout: self

@@ -12,7 +12,7 @@ pool:
 variables:
   azureSubscription: 'Azure-ServiceConnection'
   webAppName: 'infinityloop-food'
-  appPath: 'multi_vendor_food_marketplace/Food_Marketplace'
+  appPath: 'multi_vendor_food_marketplace/food'
 
 steps:
 - checkout: self

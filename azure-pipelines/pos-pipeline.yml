@@ -12,7 +12,7 @@ pool:
 variables:
   azureSubscription: 'Azure-ServiceConnection'
   webAppName: 'infinityloop-pos'
-  appPath: 'pos_system/POS System'
+  appPath: 'pos_system/pos'
 
 steps:
 - checkout: self

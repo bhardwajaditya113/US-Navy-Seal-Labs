@@ -12,7 +12,7 @@ pool:
 variables:
   azureSubscription: 'Azure-ServiceConnection'
   webAppName: 'infinityloop-jobs'
-  appPath: 'job_portal/job_portal/source code'
+  appPath: 'job_portal/source code'
 
 steps:
 - checkout: self
