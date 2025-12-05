@@ -19,7 +19,11 @@ steps:
 - checkout: self
 
 - script: |
-    cd $(appPath)
+    echo "Checking path: $(System.DefaultWorkingDirectory)/$(appPath)"
+    ls -la "$(System.DefaultWorkingDirectory)/$(appPath)" || true
+    echo "Checking for vendor folder:"
+    ls -la "$(System.DefaultWorkingDirectory)/$(appPath)/vendor" | head -20 || true
+    cd $(System.DefaultWorkingDirectory)/$(appPath)
     cp server.php index.php 2>/dev/null || true
   displayName: 'Prepare Laravel for Azure'
 
