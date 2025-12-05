@@ -1,4 +1,11 @@
-trigger: none
+trigger:
+  branches:
+    include:
+    - main
+  paths:
+    include:
+    - company_website/Project/backend/**
+    - azure-pipelines/api-pipeline.yml
 
 pool:
   vmImage: 'ubuntu-latest'
@@ -11,20 +18,25 @@ variables:
 steps:
 - checkout: self
 
+- script: |
+    cd $(appPath)
+    cp server.php index.php 2>/dev/null || true
+  displayName: 'Prepare Laravel for Azure'
+
 - task: ArchiveFiles@2
   inputs:
     rootFolderOrFile: '$(System.DefaultWorkingDirectory)/$(appPath)'
     includeRootFolder: false
     archiveType: 'zip'
-    archiveFile: '$(Build.ArtifactStagingDirectory)/deploy.zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/api-app.zip'
     replaceExistingArchive: true
-  displayName: 'Create ZIP package'
+  displayName: 'Create deployment package'
 
 - task: AzureWebApp@1
   inputs:
     azureSubscription: '$(azureSubscription)'
     appType: 'webAppLinux'
     appName: '$(webAppName)'
-    package: '$(Build.ArtifactStagingDirectory)/deploy.zip'
+    package: '$(Build.ArtifactStagingDirectory)/api-app.zip'
     deploymentMethod: 'zipDeploy'
-  displayName: 'Deploy to Azure'
+  displayName: 'Deploy to Azure Web App'
