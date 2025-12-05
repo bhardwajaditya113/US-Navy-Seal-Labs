@@ -22,10 +22,10 @@ steps:
 
 - script: |
     cd $(System.DefaultWorkingDirectory)/$(appPath)
-    echo "Installing Composer dependencies..."
-    php composer.phar install --no-dev --optimize-autoloader
+    curl -sS https://getcomposer.org/installer | php
+    php composer.phar install --no-dev --optimize-autoloader --no-interaction
     cp server.php index.php 2>/dev/null || true
-  displayName: 'Prepare Laravel for Azure'
+  displayName: 'Install dependencies and prepare Laravel'
 
 - task: ArchiveFiles@2
   inputs:
