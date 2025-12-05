@@ -4,8 +4,7 @@ trigger:
     - main
   paths:
     include:
-    - multi_vendor_food_marketplace/food/**
-    - azure-pipelines/food-pipeline.yml
+    - multi_vendor_food_marketplace/Food_Marketplace/**
 
 pool:
   vmImage: 'ubuntu-latest'
@@ -13,18 +12,18 @@ pool:
 variables:
   azureSubscription: 'Azure-ServiceConnection'
   webAppName: 'infinityloop-food'
-  appPath: 'multi_vendor_food_marketplace/food'
+  appPath: 'multi_vendor_food_marketplace/Food_Marketplace'
 
 steps:
 - checkout: self
-  fetchDepth: 0
+  fetchDepth: 1
 
 - script: |
-    cd "$(appPath)"
+    cd "$(System.DefaultWorkingDirectory)/$(appPath)"
     curl -sS https://getcomposer.org/installer | php
-    php composer.phar install --no-dev --optimize-autoloader --no-interaction
-    cp server.php index.php 2>/dev/null || true
-  displayName: 'Install dependencies and prepare Laravel'
+    php composer.phar install --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs
+    if [ -f "server.php" ]; then cp server.php index.php; fi
+  displayName: 'Install Composer Dependencies'
 
 - task: ArchiveFiles@2
   inputs:
@@ -33,14 +32,13 @@ steps:
     archiveType: 'zip'
     archiveFile: '$(Build.ArtifactStagingDirectory)/food-app.zip'
     replaceExistingArchive: true
-  displayName: 'Create deployment package'
+  displayName: 'Create Deployment Package'
 
-- task: AzureCLI@2
+- task: AzureWebApp@1
   inputs:
     azureSubscription: '$(azureSubscription)'
-    scriptType: 'bash'
-    scriptLocation: 'inlineScript'
-    inlineScript: |
-      az webapp config appsettings set --name $(webAppName) --resource-group infinityloop-prod --settings SCM_DO_BUILD_DURING_DEPLOYMENT=false ENABLE_ORYX_BUILD=false
-      az webapp deployment source config-zip --resource-group infinityloop-prod --name $(webAppName) --src $(Build.ArtifactStagingDirectory)/food-app.zip
+    appType: 'webAppLinux'
+    appName: '$(webAppName)'
+    package: '$(Build.ArtifactStagingDirectory)/food-app.zip'
+    deploymentMethod: 'zipDeploy'
   displayName: 'Deploy to Azure Web App'

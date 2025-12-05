@@ -4,8 +4,7 @@ trigger:
     - main
   paths:
     include:
-    - company_website/Project/backend/**
-    - azure-pipelines/api-pipeline.yml
+    - company_website/company_website/Project/backend/**
 
 pool:
   vmImage: 'ubuntu-latest'
@@ -13,18 +12,30 @@ pool:
 variables:
   azureSubscription: 'Azure-ServiceConnection'
   webAppName: 'infinityloop-api'
-  appPath: 'company_website/Project/backend'
+  appPath: 'company_website/company_website/Project/backend'
 
 steps:
 - checkout: self
-  fetchDepth: 0
+  fetchDepth: 1
 
 - script: |
     cd $(System.DefaultWorkingDirectory)/$(appPath)
+    
+    # Download and install Composer
     curl -sS https://getcomposer.org/installer | php
-    php composer.phar install --no-dev --optimize-autoloader --no-interaction
-    cp server.php index.php 2>/dev/null || true
-  displayName: 'Install dependencies and prepare Laravel'
+    
+    # Install dependencies
+    php composer.phar install --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs
+    
+    # Copy server.php to index.php if it exists
+    if [ -f "server.php" ]; then
+      cp server.php index.php
+    fi
+    
+    # List files to verify
+    echo "Files in directory:"
+    ls -la | head -20
+  displayName: 'Install Composer Dependencies'
 
 - task: ArchiveFiles@2
   inputs:
@@ -33,7 +44,11 @@ steps:
     archiveType: 'zip'
     archiveFile: '$(Build.ArtifactStagingDirectory)/api-app.zip'
     replaceExistingArchive: true
-  displayName: 'Create deployment package'
+  displayName: 'Create Deployment Package'
+
+- script: |
+    zipinfo -1 $(Build.ArtifactStagingDirectory)/api-app.zip | wc -l
+  displayName: 'Verify File Count'
 
 - task: AzureWebApp@1
   inputs:
