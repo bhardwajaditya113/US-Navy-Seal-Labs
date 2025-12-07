@@ -1,8 +1,8 @@
 #!/bin/bash
-set -e
-
-# Copy .env if needed
-cp -n /home/site/wwwroot/.env.example /home/site/wwwroot/.env 2>/dev/null || true
-
-# Start PHP-FPM in the foreground
-exec php-fpm
+# Configure nginx for CodeIgniter
+if [ -f /etc/nginx/sites-available/default ]; then
+    # Add rewrite rules for CodeIgniter
+    sed -i 's|try_files $uri $uri/ =404;|try_files $uri $uri/ /index.php?$query_string;|g' /etc/nginx/sites-available/default 2>/dev/null || true
+fi
+# Start PHP-FPM
+exec /usr/sbin/php-fpm
