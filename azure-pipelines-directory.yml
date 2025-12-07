@@ -91,7 +91,7 @@ stages:
           steps:
           - task: AzureWebApp@1
             inputs:
-              azureSubscription: 'Azure-Connection'
+              azureSubscription: 'Azure-ServiceConnection'
               appType: 'webAppLinux'
               appName: '$(appName)'
               package: '$(Pipeline.Workspace)/drop/$(appName).zip'
@@ -100,7 +100,7 @@ stages:
           
           - task: AzureAppServiceManage@0
             inputs:
-              azureSubscription: 'Azure-Connection'
+              azureSubscription: 'Azure-ServiceConnection'
               Action: 'Restart Azure App Service'
               WebAppName: '$(appName)'
             displayName: 'Restart App Service'
@@ -115,7 +115,7 @@ stages:
     steps:
     - task: AzureCLI@2
       inputs:
-        azureSubscription: 'Azure-Connection'
+        azureSubscription: 'Azure-ServiceConnection'
         scriptType: 'bash'
         scriptLocation: 'inlineScript'
         inlineScript: |
