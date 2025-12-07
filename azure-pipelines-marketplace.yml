@@ -61,7 +61,6 @@ stages:
       displayName: 'Configure Laravel Application'
       env:
         DB_HOST: $(DB_HOST)
-      continueOnError: true
         DB_USERNAME: $(DB_USERNAME)
         DB_PASSWORD: $(DB_PASSWORD)
     
