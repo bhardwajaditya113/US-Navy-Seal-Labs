@@ -1,0 +1,5 @@
+<step title="Startup Request" date="2025-12-05T05:02:34.428" instance="8139a7" url="/api/zipdeploy?isAsync=true" method="POST" type="request" pid="770,1,7" ScmType="None" SCM_DO_BUILD_DURING_DEPLOYMENT="false" >
+  <step title="Cleanup Xml Logs" date="2025-12-05T05:02:34.446" >
+    <step title="Cleanup Infos" date="2025-12-05T05:02:34.458" totalFiles="332" totalCleanup="172" /><!-- duration: 9ms -->
+  </step><!-- duration: 49ms -->
+</step><!-- duration: 71ms -->

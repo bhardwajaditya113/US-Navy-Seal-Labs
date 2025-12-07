@@ -1,0 +1,8 @@
+<step title="Incoming Request" date="2025-12-05T08:51:51.180" instance="8139a7" url="/api/deployments/latest?deployer=VSTS_ZIP_DEPLOY&amp;time=2025-12-05_08-51-49Z" method="GET" type="request" pid="771,1,32" Host="infinityloop-school.scm.azurewebsites.net" User-Agent="VSTS_f79959b1-8d3e-47aa-b258-71fb22d16cb4_build_36_0" Authorization="Bea..." Content-Type="application/json; charset=utf-8" Cookie="ARRAffinity=8139a787ed67d85d008834f9e20dd5da873b6362890142eb44c112021f5b487b;Path=/;HttpOnly;Secure;Domain=infinityloop-school.scm.azurewebsites.net; ARRAffinitySameSite=8139a787ed67d85d008834f9e20dd5da873b6362890142eb44c112021f5b487b;Path=/;HttpOnly;SameSite=None;Secure;Domain=infinityloop-school.scm.azurewebsites.net" Content-Length="0" X-ARR-LOG-ID="3b37e56b-a31a-443e-94ed-6bd0cad77b66" CLIENT-IP="52.172.134.241:53272" X-SITE-DEPLOYMENT-ID="infinityloop-school" WAS-DEFAULT-HOSTNAME="infinityloop-school.scm.azurewebsites.net" X-Forwarded-Proto="https" X-AppService-Proto="https" X-Forwarded-TlsVersion="1.3" X-WAWS-Unencoded-URL="/api/deployments/latest?deployer=VSTS_ZIP_DEPLOY&amp;time=2025-12-05_08-51-49Z" X-Client-IP="52.172.134.241" X-Client-Port="53272" >
+  <step title="DeploymentService.GetResult" date="2025-12-05T08:51:51.247" >
+    <step title="DeploymentService.GetLatestDeployment" date="2025-12-05T08:51:51.252" >
+      <step title="DeploymentManager.GetResults" date="2025-12-05T08:51:51.270" /><!-- duration: 1314ms -->
+    </step><!-- duration: 1343ms -->
+  </step><!-- duration: 1357ms -->
+  <step title="Outgoing response" date="2025-12-05T08:51:52.627" type="response" statusCode="202" statusText="Accepted" /><!-- duration: 11ms -->
+</step><!-- duration: 1475ms -->

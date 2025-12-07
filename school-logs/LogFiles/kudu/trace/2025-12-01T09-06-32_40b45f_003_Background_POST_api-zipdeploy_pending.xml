@@ -1,0 +1,107 @@
+<step title="BackgroundTrace" date="2025-12-01T09:06:32.667" instance="40b45f" url="/api/zipdeploy" method="POST" >
+  <step title="Cleanup Xml Logs" date="2025-12-01T09:06:32.710" /><!-- duration: 19ms -->
+  <step title="Creating temporary deployment - FetchDeploymentManager" date="2025-12-01T09:06:32.911" /><!-- duration: 10ms -->
+  <step title="Creating temporary deployment" date="2025-12-01T09:06:32.929" /><!-- duration: 182ms -->
+  <step title="Performing fetch based deployment" date="2025-12-01T09:06:33.340" >
+    <step title="Cleaning up temp folders from previous zip deployments and extracting pushed zip file /tmp/zipdeploy/9e29c250-e338-415c-89f9-a91ae204b534.zip (54.36 MB) to /tmp/zipdeploy/extracted" date="2025-12-01T09:06:34.529" >
+      <step title="ChmodRecursive Process exited with total time taken in ms: 312" date="2025-12-01T09:06:44.330" /><!-- duration: 10ms -->
+    </step><!-- duration: 9826ms -->
+    <step title="Deployment timer started" date="2025-12-01T09:06:46.393" >
+      <step title="DeploymentManager.Deploy(id:6e039b06-b32e-43ce-b08e-53915b4fbe42)" date="2025-12-01T09:06:46.616" >
+        <step title="Collecting changeset information" date="2025-12-01T09:06:46.622" /><!-- duration: 124ms -->
+        <step title="Updating submodules" date="2025-12-01T09:06:46.749" /><!-- duration: 1138ms -->
+        <step title="Determining deployment builder" date="2025-12-01T09:06:48.200" >
+          <step title="Builder is CustomBuilder" date="2025-12-01T09:06:48.250" /><!-- duration: 1ms -->
+        </step><!-- duration: 54ms -->
+        <step title="PreDeployment: context.CleanOutputPath False" date="2025-12-01T09:06:48.324" >
+          <step title="PreDeployment: context.OutputPath /home/site/wwwroot" date="2025-12-01T09:06:48.428" >
+            <step title="Building" date="2025-12-01T09:06:48.571" >
+              <step title="Executing external process" date="2025-12-01T09:06:48.953" type="process" path="starter.sh" arguments="bash deploy.sh" >
+                <step title="Process dump" date="2025-12-01T09:06:49.223" exitCode="127" type="processOutput" /><!-- duration: 21ms -->
+              </step><!-- duration: 299ms -->
+              <step title="Error occurred" date="2025-12-01T09:06:49.287" type="error" text="deploy.sh: line 1: ﻿#!/bin/bash
+: No such file or directory
+deploy.sh: line 2: cd: $&apos;/home/site/wwwroot\r&apos;: No such file or directory
+deploy.sh: line 3: php: command not found
+deploy.sh: line 4: php: command not found
+deploy.sh: line 5: php: command not found
+deploy.sh: line 6: php: command not found
+/opt/Kudu/Scripts/starter.sh bash deploy.sh" stackTrace="   at Kudu.Core.Infrastructure.Executable.ExecuteInternal(ITracer tracer, Func`2 onWriteOutput, Func`2 onWriteError, CancellationToken token, Encoding encoding, String arguments, Object[] args) in /tmp/KuduLite/Kudu.Core/Infrastructure/Executable.cs:line 239
+   at Kudu.Core.Infrastructure.Executable.ExecuteWithProgressWriter(ILogger logger, ITracer tracer, CancellationToken token, String arguments, Object[] args) in /tmp/KuduLite/Kudu.Core/Infrastructure/Executable.cs:line 118
+   at Kudu.Core.Deployment.Generator.ExternalCommandBuilder.RunCommand(DeploymentContext context, String command, Boolean ignoreManifest, CancellationToken token, String message) in /tmp/KuduLite/Kudu.Core/Deployment/Generator/ExternalCommandBuilder.cs:line 122" /><!-- duration: 2ms -->
+              <step title="Error occurred" date="2025-12-01T09:06:49.297" type="error" text="deploy.sh: line 1: ﻿#!/bin/bash
+: No such file or directory
+deploy.sh: line 2: cd: $&apos;/home/site/wwwroot\r&apos;: No such file or directory
+deploy.sh: line 3: php: command not found
+deploy.sh: line 4: php: command not found
+deploy.sh: line 5: php: command not found
+deploy.sh: line 6: php: command not found
+/opt/Kudu/Scripts/starter.sh bash deploy.sh" stackTrace="   at Kudu.Core.Infrastructure.Executable.ExecuteInternal(ITracer tracer, Func`2 onWriteOutput, Func`2 onWriteError, CancellationToken token, Encoding encoding, String arguments, Object[] args) in /tmp/KuduLite/Kudu.Core/Infrastructure/Executable.cs:line 239
+   at Kudu.Core.Infrastructure.Executable.ExecuteWithProgressWriter(ILogger logger, ITracer tracer, CancellationToken token, String arguments, Object[] args) in /tmp/KuduLite/Kudu.Core/Infrastructure/Executable.cs:line 118
+   at Kudu.Core.Deployment.Generator.ExternalCommandBuilder.RunCommand(DeploymentContext context, String command, Boolean ignoreManifest, CancellationToken token, String message) in /tmp/KuduLite/Kudu.Core/Deployment/Generator/ExternalCommandBuilder.cs:line 122
+   at Kudu.Core.Deployment.Generator.CustomBuilder.Build(DeploymentContext context, CancellationToken token) in /tmp/KuduLite/Kudu.Core/Deployment/Generator/CustomBuilder.cs:line 53
+--- End of stack trace from previous location ---
+   at Kudu.Core.Deployment.DeploymentManager.Build(ChangeSet changeSet, ITracer tracer, IDisposable deployStep, IRepository repository, DeploymentInfoBase deploymentInfo, DeploymentAnalytics deploymentAnalytics, Boolean fullBuildByDefault, CancellationToken cancellationToken) in /tmp/KuduLite/Kudu.Core/Deployment/DeploymentManager.cs:line 771" /><!-- duration: 6ms -->
+            </step><!-- duration: 980ms -->
+          </step><!-- duration: 1125ms -->
+          <step title="Error occurred" date="2025-12-01T09:06:49.556" type="error" text="deploy.sh: line 1: ﻿#!/bin/bash
+: No such file or directory
+deploy.sh: line 2: cd: $&apos;/home/site/wwwroot\r&apos;: No such file or directory
+deploy.sh: line 3: php: command not found
+deploy.sh: line 4: php: command not found
+deploy.sh: line 5: php: command not found
+deploy.sh: line 6: php: command not found
+/opt/Kudu/Scripts/starter.sh bash deploy.sh" stackTrace="   at Kudu.Core.Infrastructure.Executable.ExecuteInternal(ITracer tracer, Func`2 onWriteOutput, Func`2 onWriteError, CancellationToken token, Encoding encoding, String arguments, Object[] args) in /tmp/KuduLite/Kudu.Core/Infrastructure/Executable.cs:line 239
+   at Kudu.Core.Infrastructure.Executable.ExecuteWithProgressWriter(ILogger logger, ITracer tracer, CancellationToken token, String arguments, Object[] args) in /tmp/KuduLite/Kudu.Core/Infrastructure/Executable.cs:line 118
+   at Kudu.Core.Deployment.Generator.ExternalCommandBuilder.RunCommand(DeploymentContext context, String command, Boolean ignoreManifest, CancellationToken token, String message) in /tmp/KuduLite/Kudu.Core/Deployment/Generator/ExternalCommandBuilder.cs:line 122
+   at Kudu.Core.Deployment.Generator.CustomBuilder.Build(DeploymentContext context, CancellationToken token) in /tmp/KuduLite/Kudu.Core/Deployment/Generator/CustomBuilder.cs:line 53
+--- End of stack trace from previous location ---
+   at Kudu.Core.Deployment.DeploymentManager.Build(ChangeSet changeSet, ITracer tracer, IDisposable deployStep, IRepository repository, DeploymentInfoBase deploymentInfo, DeploymentAnalytics deploymentAnalytics, Boolean fullBuildByDefault, CancellationToken cancellationToken) in /tmp/KuduLite/Kudu.Core/Deployment/DeploymentManager.cs:line 771
+   at Kudu.Core.Deployment.DeploymentManager.Build(ChangeSet changeSet, ITracer tracer, IDisposable deployStep, IRepository repository, DeploymentInfoBase deploymentInfo, DeploymentAnalytics deploymentAnalytics, Boolean fullBuildByDefault, CancellationToken cancellationToken) in /tmp/KuduLite/Kudu.Core/Deployment/DeploymentManager.cs:line 840" /><!-- duration: 6ms -->
+          <step title="Cleaning up temp files" date="2025-12-01T09:06:49.606" /><!-- duration: 6ms -->
+          <step title="Cleaning up temp files" date="2025-12-01T09:06:49.614" /><!-- duration: 508ms -->
+          <step title="Error occurred" date="2025-12-01T09:06:50.160" type="error" text="deploy.sh: line 1: ﻿#!/bin/bash
+: No such file or directory
+deploy.sh: line 2: cd: $&apos;/home/site/wwwroot\r&apos;: No such file or directory
+deploy.sh: line 3: php: command not found
+deploy.sh: line 4: php: command not found
+deploy.sh: line 5: php: command not found
+deploy.sh: line 6: php: command not found
+/opt/Kudu/Scripts/starter.sh bash deploy.sh" stackTrace="   at Kudu.Core.Infrastructure.Executable.ExecuteInternal(ITracer tracer, Func`2 onWriteOutput, Func`2 onWriteError, CancellationToken token, Encoding encoding, String arguments, Object[] args) in /tmp/KuduLite/Kudu.Core/Infrastructure/Executable.cs:line 239
+   at Kudu.Core.Infrastructure.Executable.ExecuteWithProgressWriter(ILogger logger, ITracer tracer, CancellationToken token, String arguments, Object[] args) in /tmp/KuduLite/Kudu.Core/Infrastructure/Executable.cs:line 118
+   at Kudu.Core.Deployment.Generator.ExternalCommandBuilder.RunCommand(DeploymentContext context, String command, Boolean ignoreManifest, CancellationToken token, String message) in /tmp/KuduLite/Kudu.Core/Deployment/Generator/ExternalCommandBuilder.cs:line 122
+   at Kudu.Core.Deployment.Generator.CustomBuilder.Build(DeploymentContext context, CancellationToken token) in /tmp/KuduLite/Kudu.Core/Deployment/Generator/CustomBuilder.cs:line 53
+--- End of stack trace from previous location ---
+   at Kudu.Core.Deployment.DeploymentManager.Build(ChangeSet changeSet, ITracer tracer, IDisposable deployStep, IRepository repository, DeploymentInfoBase deploymentInfo, DeploymentAnalytics deploymentAnalytics, Boolean fullBuildByDefault, CancellationToken cancellationToken) in /tmp/KuduLite/Kudu.Core/Deployment/DeploymentManager.cs:line 771
+   at Kudu.Core.Deployment.DeploymentManager.Build(ChangeSet changeSet, ITracer tracer, IDisposable deployStep, IRepository repository, DeploymentInfoBase deploymentInfo, DeploymentAnalytics deploymentAnalytics, Boolean fullBuildByDefault, CancellationToken cancellationToken) in /tmp/KuduLite/Kudu.Core/Deployment/DeploymentManager.cs:line 840
+   at Kudu.Core.Deployment.DeploymentManager.DeployAsync(IRepository repository, ChangeSet changeSet, String deployer, Boolean clean, DeploymentInfoBase deploymentInfo, Boolean needFileUpdate, Boolean fullBuildByDefault) in /tmp/KuduLite/Kudu.Core/Deployment/DeploymentManager.cs:line 266" /><!-- duration: 6ms -->
+        </step><!-- duration: 1845ms -->
+        <step title="Reloading status file with latest updates" date="2025-12-01T09:06:50.231" >
+          <step title="WebHooksManager.PublishEventAsync: PostDeployment" date="2025-12-01T09:06:50.235" /><!-- duration: 96ms -->
+        </step><!-- duration: 101ms -->
+        <step title="Error occurred" date="2025-12-01T09:06:50.335" type="error" text="deploy.sh: line 1: ﻿#!/bin/bash
+: No such file or directory
+deploy.sh: line 2: cd: $&apos;/home/site/wwwroot\r&apos;: No such file or directory
+deploy.sh: line 3: php: command not found
+deploy.sh: line 4: php: command not found
+deploy.sh: line 5: php: command not found
+deploy.sh: line 6: php: command not found
+/opt/Kudu/Scripts/starter.sh bash deploy.sh" stackTrace="   at Kudu.Core.Infrastructure.Executable.ExecuteInternal(ITracer tracer, Func`2 onWriteOutput, Func`2 onWriteError, CancellationToken token, Encoding encoding, String arguments, Object[] args) in /tmp/KuduLite/Kudu.Core/Infrastructure/Executable.cs:line 239
+   at Kudu.Core.Infrastructure.Executable.ExecuteWithProgressWriter(ILogger logger, ITracer tracer, CancellationToken token, String arguments, Object[] args) in /tmp/KuduLite/Kudu.Core/Infrastructure/Executable.cs:line 118
+   at Kudu.Core.Deployment.Generator.ExternalCommandBuilder.RunCommand(DeploymentContext context, String command, Boolean ignoreManifest, CancellationToken token, String message) in /tmp/KuduLite/Kudu.Core/Deployment/Generator/ExternalCommandBuilder.cs:line 122
+   at Kudu.Core.Deployment.Generator.CustomBuilder.Build(DeploymentContext context, CancellationToken token) in /tmp/KuduLite/Kudu.Core/Deployment/Generator/CustomBuilder.cs:line 53
+--- End of stack trace from previous location ---
+   at Kudu.Core.Deployment.DeploymentManager.Build(ChangeSet changeSet, ITracer tracer, IDisposable deployStep, IRepository repository, DeploymentInfoBase deploymentInfo, DeploymentAnalytics deploymentAnalytics, Boolean fullBuildByDefault, CancellationToken cancellationToken) in /tmp/KuduLite/Kudu.Core/Deployment/DeploymentManager.cs:line 771
+   at Kudu.Core.Deployment.DeploymentManager.Build(ChangeSet changeSet, ITracer tracer, IDisposable deployStep, IRepository repository, DeploymentInfoBase deploymentInfo, DeploymentAnalytics deploymentAnalytics, Boolean fullBuildByDefault, CancellationToken cancellationToken) in /tmp/KuduLite/Kudu.Core/Deployment/DeploymentManager.cs:line 840
+   at Kudu.Core.Deployment.DeploymentManager.DeployAsync(IRepository repository, ChangeSet changeSet, String deployer, Boolean clean, DeploymentInfoBase deploymentInfo, Boolean needFileUpdate, Boolean fullBuildByDefault) in /tmp/KuduLite/Kudu.Core/Deployment/DeploymentManager.cs:line 266" /><!-- duration: 3ms -->
+        <step title="Marking deployment as failed and cleaning up the temp deployment" date="2025-12-01T09:06:50.391" /><!-- duration: 1ms -->
+      </step><!-- duration: 3896ms -->
+      <step title="Error occurred" date="2025-12-01T09:06:50.528" type="error" text="One or more errors occurred. (Deployment failed)" stackTrace="   at System.Threading.Tasks.Task.ThrowIfExceptional(Boolean includeTaskCanceledExceptions)
+   at System.Threading.Tasks.Task.Wait(Int32 millisecondsTimeout, CancellationToken cancellationToken)
+   at System.Threading.Tasks.Task.Wait()
+   at Kudu.Core.Deployment.FetchDeploymentManager.&lt;&gt;c__DisplayClass22_1.&lt;PerformBackgroundDeployment&gt;b__3() in /tmp/KuduLite/Kudu.Core/Deployment/FetchDeploymentManager.cs:line 414
+   at Kudu.Contracts.Infrastructure.LockExtensions.TryLockOperation(IOperationLock lockObj, Action operation, String operationName, TimeSpan timeout) in /tmp/KuduLite/Kudu.Contracts/Infrastructure/LockExtensions.cs:line 34
+   at Kudu.Contracts.Infrastructure.LockExtensions.LockOperation(IOperationLock lockObj, Action operation, String operationName, TimeSpan timeout) in /tmp/KuduLite/Kudu.Contracts/Infrastructure/LockExtensions.cs:line 46
+   at Kudu.Core.Deployment.FetchDeploymentManager.&lt;&gt;c__DisplayClass22_0.&lt;PerformBackgroundDeployment&gt;b__1() in /tmp/KuduLite/Kudu.Core/Deployment/FetchDeploymentManager.cs:line 393" innerText="Deployment failed" innerStackTrace="   at Kudu.Core.Deployment.DeploymentManager.DeployAsync(IRepository repository, ChangeSet changeSet, String deployer, Boolean clean, DeploymentInfoBase deploymentInfo, Boolean needFileUpdate, Boolean fullBuildByDefault) in /tmp/KuduLite/Kudu.Core/Deployment/DeploymentManager.cs:line 307
+   at Kudu.Core.Deployment.FetchDeploymentManager.PerformDeployment(DeploymentInfoBase deploymentInfo, IDisposable tempDeployment, ChangeSet tempChangeSet, DeployStatusApiResult updateStatusObj) in /tmp/KuduLite/Kudu.Core/Deployment/FetchDeploymentManager.cs:line 230" /><!-- duration: 3ms -->
+    </step><!-- duration: 4139ms -->

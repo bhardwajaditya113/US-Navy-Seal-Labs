@@ -1,0 +1,55 @@
+<step title="BackgroundTrace" date="2025-12-04T12:58:28.827" instance="ef5187" url="/api/zipdeploy" method="POST" >
+  <step title="Cleanup Xml Logs" date="2025-12-04T12:58:28.857" >
+    <step title="Cleanup Infos" date="2025-12-04T12:58:28.928" totalFiles="290" totalCleanup="130" /><!-- duration: 31ms -->
+  </step><!-- duration: 121ms -->
+  <step title="Creating temporary deployment - FetchDeploymentManager" date="2025-12-04T12:58:29.742" /><!-- duration: 50ms -->
+  <step title="Creating temporary deployment" date="2025-12-04T12:58:29.884" /><!-- duration: 340ms -->
+  <step title="Performing fetch based deployment" date="2025-12-04T12:58:31.091" >
+    <step title="Cleaning up temp folders from previous zip deployments and extracting pushed zip file /tmp/zipdeploy/df44e306-d286-44fe-9f5f-c411114ddd5b.zip (54.64 MB) to /tmp/zipdeploy/extracted" date="2025-12-04T12:58:34.277" >
+      <step title="ChmodRecursive Process exited with total time taken in ms: 986" date="2025-12-04T13:00:31.152" /><!-- duration: 41ms -->
+    </step><!-- duration: 117086ms -->
+    <step title="Deployment timer started" date="2025-12-04T13:00:33.497" >
+      <step title="DeploymentManager.Deploy(id:57e6484a-bc63-4950-aa01-ae6bf9cd8360)" date="2025-12-04T13:00:33.687" >
+        <step title="Collecting changeset information" date="2025-12-04T13:00:34.054" /><!-- duration: 793ms -->
+        <step title="Updating submodules" date="2025-12-04T13:00:34.896" /><!-- duration: 2396ms -->
+        <step title="Determining deployment builder" date="2025-12-04T13:00:38.365" >
+          <step title="Builder is BasicBuilder" date="2025-12-04T13:00:38.503" /><!-- duration: 41ms -->
+        </step><!-- duration: 240ms -->
+        <step title="PreDeployment: context.CleanOutputPath False" date="2025-12-04T13:00:38.885" >
+          <step title="PreDeployment: context.OutputPath /home/site/wwwroot" date="2025-12-04T13:00:39.259" >
+            <step title="Building" date="2025-12-04T13:00:40.012" >
+              <step title="Executing external process" date="2025-12-04T13:00:44.053" type="process" path="starter.sh" arguments="/opt/Kudu/Scripts/parallel_rsync.sh /tmp/zipdeploy/extracted /home/site/wwwroot 8 /tmp/ False True  " >
+                <step title="Cpu: rsync(901,0.150s)+rsync(882,0.220s)+rsync(873,0.600s)+bash(869,0.010s)+rsync(903,0.140s)+rsync(883,0.190s)+rsync(872,0.640s)+bash(870,0.000s)+rsync(905,0.120s)+rsync(881,0.250s)+rsync(875,0.570s)+bash(871,0.010s)+rsync(909,0.120s)+rsync(888,0.260s)+rsync(877,0.580s)+bash(874,0.010s)+rsync(900,0.170s)+rsync(890,0.360s)+rsync(884,0.650s)+bash(876,0.010s)+rsync(899,0.170s)+rsync(887,0.230s)+rsync(885,0.490s)+bash(878,0.010s)+rsync(897,0.200s)+rsync(891,0.170s)+rsync(886,0.490s)+bash(879,0.010s)+rsync(898,0.200s)+rsync(892,0.210s)+rsync(889,0.380s)+bash(880,0.010s)+xargs(868,0.000s)+parallel_rsync.sh(856,0.020s)=total(7.220s)" date="2025-12-04T13:03:14.890" /><!-- duration: 99ms -->
+                <step title="starter.sh: no io activity for 61s, prev-cpu=-1.000s, current-cpu=7.220s" date="2025-12-04T13:03:16.773" /><!-- duration: 31ms -->
+                <step title="Cpu: rsync(901,0.350s)+rsync(882,0.220s)+rsync(873,0.920s)+bash(869,0.010s)+rsync(903,0.270s)+rsync(883,0.190s)+rsync(872,0.700s)+bash(870,0.000s)+rsync(905,0.300s)+rsync(881,0.250s)+rsync(875,0.730s)+bash(871,0.010s)+rsync(909,0.260s)+rsync(888,0.290s)+rsync(877,0.760s)+bash(874,0.010s)+rsync(900,0.360s)+rsync(890,0.360s)+rsync(884,0.670s)+bash(876,0.010s)+rsync(899,0.450s)+rsync(887,0.230s)+rsync(885,1.420s)+bash(878,0.010s)+rsync(897,0.320s)+rsync(891,0.170s)+rsync(886,0.620s)+bash(879,0.010s)+rsync(898,0.350s)+rsync(892,0.210s)+rsync(889,0.390s)+bash(880,0.010s)+xargs(868,0.000s)+parallel_rsync.sh(856,0.020s)=total(10.820s)" date="2025-12-04T13:04:47.816" /><!-- duration: 243ms -->
+                <step title="starter.sh: no io activity for 185s, prev-cpu=7.220s, current-cpu=10.820s" date="2025-12-04T13:04:50.252" /><!-- duration: 2426ms -->
+                <step title="Error occurred" date="2025-12-04T13:06:15.053" type="error" text="GetParentProcessLinux (946) failed.: Could not find a part of the path &apos;/proc/946/stat&apos;." stackTrace="   at Interop.ThrowExceptionForIoErrno(ErrorInfo errorInfo, String path, Boolean isDirError)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, UnixFileMode openPermissions, Int64&amp; fileLength, UnixFileMode&amp; filePermissions, Boolean failForSymlink, Boolean&amp; wasSymlink, Func`4 createOpenException)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.File.ReadLines(String path)
+   at Kudu.Core.Infrastructure.ProcessExtensions.GetParentProcessLinux(Process process, ITracer tracer) in /tmp/KuduLite/Kudu.Core/Infrastructure/ProcessExtensions.cs:line 155" /><!-- duration: 180ms -->
+                <step title="Cpu: rsync(901,0.430s)+rsync(882,0.220s)+rsync(873,1.170s)+bash(869,0.010s)+rsync(903,0.390s)+rsync(883,0.190s)+rsync(872,0.860s)+bash(870,0.000s)+rsync(905,0.420s)+rsync(881,0.250s)+rsync(875,0.730s)+bash(871,0.010s)+rsync(909,0.390s)+rsync(888,0.290s)+rsync(877,0.760s)+bash(874,0.010s)+rsync(900,0.510s)+rsync(890,0.360s)+rsync(884,0.840s)+bash(876,0.010s)+rsync(899,0.570s)+rsync(887,0.230s)+rsync(885,1.550s)+bash(878,0.010s)+rsync(897,0.410s)+rsync(891,0.170s)+rsync(886,0.620s)+bash(879,0.010s)+rsync(898,0.430s)+rsync(892,0.210s)+rsync(889,0.760s)+bash(880,0.010s)+xargs(868,0.000s)+parallel_rsync.sh(856,0.020s)=total(12.750s)" date="2025-12-04T13:06:18.064" /><!-- duration: 412ms -->
+                <step title="starter.sh: no io activity for 281s, prev-cpu=10.820s, current-cpu=12.750s" date="2025-12-04T13:06:19.090" /><!-- duration: 389ms -->
+                <step title="Cpu: rsync(901,0.620s)+rsync(882,0.220s)+rsync(873,1.200s)+bash(869,0.010s)+rsync(903,0.670s)+rsync(883,0.190s)+rsync(872,1.720s)+bash(870,0.000s)+rsync(905,0.590s)+rsync(881,0.250s)+rsync(875,0.900s)+bash(871,0.010s)+rsync(909,0.610s)+rsync(888,0.290s)+rsync(877,0.770s)+bash(874,0.010s)+rsync(900,0.690s)+rsync(890,0.360s)+rsync(884,0.990s)+bash(876,0.010s)+rsync(899,0.770s)+rsync(887,0.230s)+rsync(885,1.830s)+bash(878,0.010s)+rsync(897,0.550s)+rsync(891,0.170s)+rsync(886,0.620s)+bash(879,0.010s)+rsync(898,0.580s)+rsync(892,0.210s)+rsync(889,1.060s)+bash(880,0.010s)+xargs(868,0.000s)+parallel_rsync.sh(856,0.020s)=total(15.930s)" date="2025-12-04T13:07:48.339" /><!-- duration: 888ms -->
+                <step title="starter.sh: no io activity for 367s, prev-cpu=12.750s, current-cpu=15.930s" date="2025-12-04T13:07:52.164" /><!-- duration: 470ms -->
+                <step title="Cpu: rsync(901,0.740s)+rsync(882,0.220s)+rsync(873,1.230s)+bash(869,0.010s)+rsync(903,0.760s)+rsync(883,0.190s)+rsync(872,1.720s)+bash(870,0.000s)+rsync(905,0.710s)+rsync(881,0.250s)+rsync(875,1.090s)+bash(871,0.010s)+rsync(909,0.710s)+rsync(888,0.290s)+rsync(877,0.850s)+bash(874,0.010s)+rsync(900,0.760s)+rsync(890,0.360s)+rsync(884,1.030s)+bash(876,0.010s)+rsync(899,0.840s)+rsync(887,0.230s)+rsync(885,1.850s)+bash(878,0.010s)+rsync(897,0.610s)+rsync(891,0.170s)+rsync(886,0.620s)+bash(879,0.010s)+rsync(898,0.660s)+rsync(892,0.210s)+rsync(889,1.270s)+bash(880,0.010s)+xargs(868,0.000s)+parallel_rsync.sh(856,0.020s)=total(17.400s)" date="2025-12-04T13:09:12.208" /><!-- duration: 219ms -->
+                <step title="starter.sh: no io activity for 461s, prev-cpu=15.930s, current-cpu=17.400s" date="2025-12-04T13:09:13.281" /><!-- duration: 515ms -->
+                <step title="Cpu: rsync(901,0.990s)+rsync(882,0.220s)+rsync(873,1.540s)+bash(869,0.010s)+rsync(903,0.850s)+rsync(883,0.190s)+rsync(872,1.920s)+bash(870,0.000s)+rsync(905,0.870s)+rsync(881,0.250s)+rsync(875,1.180s)+bash(871,0.010s)+rsync(909,0.850s)+rsync(888,0.290s)+rsync(877,1.040s)+bash(874,0.010s)+rsync(900,0.940s)+rsync(890,0.360s)+rsync(884,1.120s)+bash(876,0.010s)+rsync(899,1.040s)+rsync(887,0.230s)+rsync(885,1.950s)+bash(878,0.010s)+rsync(897,0.750s)+rsync(891,0.170s)+rsync(886,0.620s)+bash(879,0.010s)+rsync(898,0.810s)+rsync(892,0.210s)+rsync(889,1.670s)+bash(880,0.010s)+xargs(868,0.000s)+parallel_rsync.sh(856,0.020s)=total(20.100s)" date="2025-12-04T13:10:19.630" /><!-- duration: 333ms -->
+                <step title="starter.sh: no io activity for 542s, prev-cpu=17.400s, current-cpu=20.100s" date="2025-12-04T13:10:20.134" /><!-- duration: 162ms -->
+                <step title="Cpu: rsync(901,1.290s)+rsync(882,0.220s)+rsync(873,2.380s)+bash(869,0.010s)+rsync(903,1.100s)+rsync(883,0.190s)+rsync(872,2.180s)+bash(870,0.000s)+rsync(905,1.150s)+rsync(881,0.250s)+rsync(875,1.350s)+bash(871,0.010s)+rsync(909,1.100s)+rsync(888,0.290s)+rsync(877,1.200s)+bash(874,0.010s)+rsync(900,1.170s)+rsync(890,0.360s)+rsync(884,1.350s)+bash(876,0.010s)+rsync(899,1.300s)+rsync(887,0.230s)+rsync(885,2.200s)+bash(878,0.010s)+rsync(897,0.980s)+rsync(891,0.170s)+rsync(886,0.720s)+bash(879,0.010s)+rsync(898,1.070s)+rsync(892,0.210s)+rsync(889,2.080s)+bash(880,0.010s)+xargs(868,0.000s)+parallel_rsync.sh(856,0.020s)=total(24.590s)" date="2025-12-04T13:11:21.739" /><!-- duration: 80ms -->
+                <step title="starter.sh: no io activity for 607s, prev-cpu=20.100s, current-cpu=24.590s" date="2025-12-04T13:11:22.228" /><!-- duration: 42ms -->
+              </step><!-- duration: 725853ms -->
+              <step title="Triggering recycle (preview mode disabled)." date="2025-12-04T13:12:50.841" /><!-- duration: 71ms -->
+              <step title="Modified file to trigger a restart of the app container." date="2025-12-04T13:12:51.053" /><!-- duration: 92ms -->
+              <step title="Skip function trigger and logicapp sync because function is not enabled." date="2025-12-04T13:12:51.273" /><!-- duration: 20ms -->
+            </step><!-- duration: 734491ms -->
+          </step><!-- duration: 735375ms -->
+          <step title="Cleaning up temp files" date="2025-12-04T13:12:54.662" /><!-- duration: 443ms -->
+          <step title="Cleaning up temp files" date="2025-12-04T13:12:55.137" /><!-- duration: 813ms -->
+          <step title="Reloading status file with latest updates" date="2025-12-04T13:12:56.210" >
+            <step title="WebHooksManager.PublishEventAsync: PostDeployment" date="2025-12-04T13:12:56.289" /><!-- duration: 4100ms -->
+          </step><!-- duration: 4220ms -->
+          <step title="Cleaning up temporary deployment - fetch deployment was successful" date="2025-12-04T13:13:00.663" /><!-- duration: 50ms -->
+        </step><!-- duration: 742349ms -->
+      </step><!-- duration: 748613ms -->

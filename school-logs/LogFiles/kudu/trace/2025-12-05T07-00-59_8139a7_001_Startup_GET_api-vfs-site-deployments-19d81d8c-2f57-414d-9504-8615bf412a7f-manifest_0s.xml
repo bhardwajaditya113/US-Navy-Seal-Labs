@@ -1,0 +1,5 @@
+<step title="Startup Request" date="2025-12-05T07:00:59.246" instance="8139a7" url="/api/vfs/site/deployments/19d81d8c-2f57-414d-9504-8615bf412a7f/manifest" method="GET" type="request" pid="771,1,16" SCM_DO_BUILD_DURING_DEPLOYMENT="false" ScmType="VSTSRM" >
+  <step title="Cleanup Xml Logs" date="2025-12-05T07:00:59.257" >
+    <step title="Cleanup Infos" date="2025-12-05T07:00:59.284" totalFiles="384" totalCleanup="224" /><!-- duration: 11ms -->
+  </step><!-- duration: 68ms -->
+</step><!-- duration: 83ms -->

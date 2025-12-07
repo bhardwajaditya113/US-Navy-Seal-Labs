@@ -1,0 +1,9 @@
+<step title="Incoming Request" date="2025-12-03T13:13:32.080" instance="00b48e" url="/api/deployments/latest?deployer=GITHUB_ZIP_DEPLOY&amp;time=2025-12-03_13-07-16Z" method="GET" type="request" pid="770,1,40" Host="infinityloop-school.scm.azurewebsites.net" User-Agent="GITHUBACTIONS_DeployWebAppToAzure_b56e401e9f76c6482993c63beee38bf9542e9141db01433e840ed381edd3b30d" Authorization="Bea..." Content-Type="application/json; charset=utf-8" Cookie="ARRAffinity=00b48e1f7005964b7484e49a9c6a88f6956f5a98425b793e7c001a05bba61250;Path=/;HttpOnly;Secure;Domain=infinityloop-school.scm.azurewebsites.net; ARRAffinitySameSite=00b48e1f7005964b7484e49a9c6a88f6956f5a98425b793e7c001a05bba61250;Path=/;HttpOnly;SameSite=None;Secure;Domain=infinityloop-school.scm.azurewebsites.net" Content-Length="0" X-ARR-LOG-ID="d02638e8-0547-46ee-896e-7ff569c08d2b" CLIENT-IP="20.161.30.49:38921" X-SITE-DEPLOYMENT-ID="infinityloop-school" WAS-DEFAULT-HOSTNAME="infinityloop-school.scm.azurewebsites.net" X-Forwarded-Proto="https" X-AppService-Proto="https" X-Forwarded-TlsVersion="1.3" X-WAWS-Unencoded-URL="/api/deployments/latest?deployer=GITHUB_ZIP_DEPLOY&amp;time=2025-12-03_13-07-16Z" X-Client-IP="20.161.30.49" X-Client-Port="38921" >
+  <step title="Cleanup Xml Logs" date="2025-12-03T13:13:32.141" /><!-- duration: 85ms -->
+  <step title="DeploymentService.GetResult" date="2025-12-03T13:13:32.306" >
+    <step title="DeploymentService.GetLatestDeployment" date="2025-12-03T13:13:32.354" >
+      <step title="DeploymentManager.GetResults" date="2025-12-03T13:13:32.392" /><!-- duration: 1353ms -->
+    </step><!-- duration: 1411ms -->
+  </step><!-- duration: 1472ms -->
+  <step title="Outgoing response" date="2025-12-03T13:13:33.805" type="response" statusCode="202" statusText="Accepted" /><!-- duration: 13ms -->
+</step><!-- duration: 1762ms -->

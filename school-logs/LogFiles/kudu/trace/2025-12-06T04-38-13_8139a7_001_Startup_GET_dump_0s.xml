@@ -1,0 +1,5 @@
+<step title="Startup Request" date="2025-12-06T04:38:13.377" instance="8139a7" url="/dump" method="GET" type="request" pid="774,1,5" ScmType="VSTSRM" SCM_DO_BUILD_DURING_DEPLOYMENT="false" >
+  <step title="Cleanup Xml Logs" date="2025-12-06T04:38:13.385" >
+    <step title="Cleanup Infos" date="2025-12-06T04:38:13.407" totalFiles="502" totalCleanup="342" /><!-- duration: 10ms -->
+  </step><!-- duration: 39ms -->
+</step><!-- duration: 51ms -->

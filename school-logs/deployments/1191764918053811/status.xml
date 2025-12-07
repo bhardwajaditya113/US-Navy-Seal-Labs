@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<deployment>
+  <id>1191764918053811</id>
+  <author>Aditya Bhardwaj</author>
+  <deployer>VSTS</deployer>
+  <authorEmail />
+  <message>{"type":"Deployment","commitId":"66b250548f08184f76e325cabb488e5a611f7157","buildId":"119","buildNumber":"20251205.4","repoProvider":"TfsGit","repoName":"InfinityLoop","collectionUrl":"https://dev.azure.com/infinityloop-devops/","teamProject":"68df1d34-c93d-4a19-b76d-ebf84e744f23","buildProjectUrl":"https://dev.azure.com/infinityloop-devops/68df1d34-c93d-4a19-b76d-ebf84e744f23","repositoryUrl":"https://infinityloop-devops@dev.azure.com/infinityloop-devops/InfinityLoop/_git/InfinityLoop","branch":"main","teamProjectName":"InfinityLoop","slotName":"production"}</message>
+  <progress />
+  <status>Success</status>
+  <statusText />
+  <lastSuccessEndTime>2025-12-05T07:00:54.7741202Z</lastSuccessEndTime>
+  <receivedTime>2025-12-05T07:00:54.7741202Z</receivedTime>
+  <startTime>2025-12-05T07:00:54.7741202Z</startTime>
+  <endTime>2025-12-05T07:00:54.7741202Z</endTime>
+  <complete>True</complete>
+  <is_temp>False</is_temp>
+  <is_readonly>True</is_readonly>
+  <buildSummary />
+</deployment>

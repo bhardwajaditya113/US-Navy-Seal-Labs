@@ -1,0 +1,17 @@
+<step title="Incoming Request" date="2025-12-05T06:49:22.781" instance="8139a7" url="/api/zipdeploy?isAsync=true&amp;deployer=VSTS_ZIP_DEPLOY" method="POST" type="request" pid="770,1,33" Host="infinityloop-school.scm.azurewebsites.net" User-Agent="VSTS_f79959b1-8d3e-47aa-b258-71fb22d16cb4_build_36_0" Authorization="Bea..." Content-Type="application/octet-stream" Cookie="ARRAffinity=8139a787ed67d85d008834f9e20dd5da873b6362890142eb44c112021f5b487b;Path=/;HttpOnly;Secure;Domain=infinityloop-school.scm.azurewebsites.net; ARRAffinitySameSite=8139a787ed67d85d008834f9e20dd5da873b6362890142eb44c112021f5b487b;Path=/;HttpOnly;SameSite=None;Secure;Domain=infinityloop-school.scm.azurewebsites.net" Transfer-Encoding="chunked" X-ARR-LOG-ID="15fff114-2dcd-499a-bd4e-8d9df9c0687b" CLIENT-IP="40.81.65.120:44097" X-SITE-DEPLOYMENT-ID="infinityloop-school" WAS-DEFAULT-HOSTNAME="infinityloop-school.scm.azurewebsites.net" X-Forwarded-Proto="https" X-AppService-Proto="https" X-Forwarded-TlsVersion="1.3" X-WAWS-Unencoded-URL="/api/zipdeploy?isAsync=true&amp;deployer=VSTS_ZIP_DEPLOY" X-Client-IP="40.81.65.120" X-Client-Port="44097" >
+  <step title="Cleanup Xml Logs" date="2025-12-05T06:49:22.841" >
+    <step title="Cleanup Infos" date="2025-12-05T06:49:23.210" totalFiles="346" totalCleanup="186" /><!-- duration: 50ms -->
+  </step><!-- duration: 457ms -->
+  <step title="ZipPushDeploy" date="2025-12-05T06:49:28.945" >
+    <step title="ZipDeploy. Extract zip." date="2025-12-05T06:49:31.078" /><!-- duration: 149ms -->
+    <step title="Starting PushDeployAsync" date="2025-12-05T06:49:31.587" /><!-- duration: 343ms -->
+    <step title="Writing artifact to /tmp/zipdeploy/b0d9da6f-5c90-47b4-bd98-7b9b818f6d35.zip" date="2025-12-05T06:49:33.389" >
+      <step title="Writing multipart request body to /tmp/zipdeploy/b0d9da6f-5c90-47b4-bd98-7b9b818f6d35.zip" date="2025-12-05T06:49:33.502" /><!-- duration: 159ms -->
+    </step><!-- duration: 113845ms -->
+    <step title="Start deployment in the background" date="2025-12-05T06:51:28.131" >
+      <step title="Acquiring Deployment Lock" date="2025-12-05T06:51:34.493" /><!-- duration: 2036ms -->
+      <step title="Acquired Deployment Lock" date="2025-12-05T06:51:38.773" /><!-- duration: 231ms -->
+    </step><!-- duration: 21241ms -->
+  </step><!-- duration: 141637ms -->
+  <step title="Outgoing response" date="2025-12-05T06:51:51.347" type="response" statusCode="202" statusText="Accepted" /><!-- duration: 227ms -->
+</step><!-- duration: 148815ms -->

@@ -1,0 +1,6 @@
+<step title="Incoming Request" date="2025-12-03T13:32:38.863" instance="00b48e" url="/api/settings" method="GET" type="request" pid="770,1,48" Host="infinityloop-school.scm.azurewebsites.net" User-Agent="GITHUBACTIONS_DeployWebAppToAzure_b56e401e9f76c6482993c63beee38bf9542e9141db01433e840ed381edd3b30d" Authorization="Bea..." Content-Type="application/json; charset=utf-8" Content-Length="0" X-ARR-LOG-ID="9edb9298-a3fa-40d9-a352-20f32d0758c3" CLIENT-IP="20.55.87.177:57352" X-SITE-DEPLOYMENT-ID="infinityloop-school" WAS-DEFAULT-HOSTNAME="infinityloop-school.scm.azurewebsites.net" X-Forwarded-Proto="https" X-AppService-Proto="https" X-Forwarded-TlsVersion="1.3" X-WAWS-Unencoded-URL="/api/settings" X-Client-IP="20.55.87.177" X-Client-Port="57352" >
+  <step title="Cleanup Xml Logs" date="2025-12-03T13:32:39.080" >
+    <step title="Cleanup Infos" date="2025-12-03T13:32:39.949" totalFiles="217" totalCleanup="57" /><!-- duration: 146ms -->
+  </step><!-- duration: 1274ms -->
+  <step title="Outgoing response" date="2025-12-03T13:32:41.429" type="response" statusCode="200" statusText="OK" /><!-- duration: 98ms -->
+</step><!-- duration: 2739ms -->

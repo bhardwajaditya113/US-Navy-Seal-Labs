@@ -1,0 +1,41 @@
+<step title="BackgroundTrace" date="2025-12-06T04:19:51.114" instance="8139a7" url="/api/zipdeploy" method="POST" >
+  <step title="Cleanup Xml Logs" date="2025-12-06T04:19:51.116" >
+    <step title="Cleanup Infos" date="2025-12-06T04:19:52.052" totalFiles="443" totalCleanup="283" /><!-- duration: 21ms -->
+  </step><!-- duration: 996ms -->
+  <step title="Creating temporary deployment - FetchDeploymentManager" date="2025-12-06T04:19:52.692" /><!-- duration: 19ms -->
+  <step title="Creating temporary deployment" date="2025-12-06T04:19:52.722" /><!-- duration: 473ms -->
+  <step title="Performing fetch based deployment" date="2025-12-06T04:19:53.857" >
+    <step title="Cleaning up temp folders from previous zip deployments and extracting pushed zip file /tmp/zipdeploy/2c4865cb-60db-43af-9359-64ff44144371.zip (54.66 MB) to /tmp/zipdeploy/extracted" date="2025-12-06T04:19:55.627" >
+      <step title="ChmodRecursive Process exited with total time taken in ms: 405" date="2025-12-06T04:20:12.641" /><!-- duration: 6ms -->
+    </step><!-- duration: 17023ms -->
+    <step title="Deployment timer started" date="2025-12-06T04:20:14.673" >
+      <step title="DeploymentManager.Deploy(id:8895beb9-7298-447a-a60e-734a9cbd19ff)" date="2025-12-06T04:20:14.678" >
+        <step title="Collecting changeset information" date="2025-12-06T04:20:14.697" /><!-- duration: 104ms -->
+        <step title="Updating submodules" date="2025-12-06T04:20:14.810" /><!-- duration: 1148ms -->
+        <step title="Determining deployment builder" date="2025-12-06T04:20:16.206" >
+          <step title="Builder is BasicBuilder" date="2025-12-06T04:20:16.232" /><!-- duration: 3ms -->
+        </step><!-- duration: 33ms -->
+        <step title="PreDeployment: context.CleanOutputPath False" date="2025-12-06T04:20:16.339" >
+          <step title="PreDeployment: context.OutputPath /home/site/wwwroot" date="2025-12-06T04:20:16.461" >
+            <step title="Building" date="2025-12-06T04:20:16.670" >
+              <step title="Executing external process" date="2025-12-06T04:20:17.011" type="process" path="starter.sh" arguments="/opt/Kudu/Scripts/parallel_rsync.sh /tmp/zipdeploy/extracted /home/site/wwwroot 8 /tmp/ False True  " >
+                <step title="Cpu: rsync(868,0.410s)+rsync(853,0.200s)+rsync(841,0.380s)+bash(839,0.000s)+rsync(867,0.640s)+rsync(855,0.130s)+rsync(843,1.100s)+bash(840,0.010s)+rsync(866,0.540s)+rsync(851,0.190s)+rsync(846,0.640s)+bash(842,0.020s)+rsync(870,0.430s)+rsync(852,0.310s)+rsync(849,0.580s)+bash(844,0.010s)+rsync(871,0.430s)+rsync(854,0.210s)+rsync(850,0.640s)+bash(845,0.010s)+rsync(873,0.380s)+rsync(859,0.210s)+rsync(856,0.610s)+bash(847,0.010s)+rsync(872,0.580s)+rsync(864,0.210s)+rsync(858,1.320s)+bash(848,0.010s)+rsync(865,0.520s)+rsync(862,0.210s)+rsync(861,0.860s)+bash(857,0.010s)+xargs(838,0.000s)+parallel_rsync.sh(830,0.020s)=total(11.830s)" date="2025-12-06T04:21:18.911" /><!-- duration: 12ms -->
+                <step title="starter.sh: no io activity for 60s, prev-cpu=-1.000s, current-cpu=11.830s" date="2025-12-06T04:21:19.065" /><!-- duration: 24ms -->
+              </step><!-- duration: 153131ms -->
+              <step title="Triggering recycle (preview mode disabled)." date="2025-12-06T04:22:50.434" /><!-- duration: 8ms -->
+              <step title="Modified file to trigger a restart of the app container." date="2025-12-06T04:22:50.473" /><!-- duration: 10ms -->
+              <step title="Skip function trigger and logicapp sync because function is not enabled." date="2025-12-06T04:22:50.491" /><!-- duration: 5ms -->
+              <step title="Purge deployment items" date="2025-12-06T04:22:51.709" >
+                <step title="Remove d19dadb0-, Success, received at 12/03/2025 13:21:28" date="2025-12-06T04:22:51.841" /><!-- duration: 3ms -->
+                <step title="Remove 5721f174-, Success, received at 12/03/2025 13:15:47" date="2025-12-06T04:22:51.962" /><!-- duration: 3ms -->
+              </step><!-- duration: 259ms -->
+            </step><!-- duration: 155372ms -->
+          </step><!-- duration: 155588ms -->
+          <step title="Cleaning up temp files" date="2025-12-06T04:22:52.051" /><!-- duration: 12ms -->
+          <step title="Cleaning up temp files" date="2025-12-06T04:22:52.075" /><!-- duration: 505ms -->
+          <step title="Reloading status file with latest updates" date="2025-12-06T04:22:53.199" >
+            <step title="WebHooksManager.PublishEventAsync: PostDeployment" date="2025-12-06T04:22:53.204" /><!-- duration: 118ms -->
+          </step><!-- duration: 132ms -->
+          <step title="Cleaning up temporary deployment - fetch deployment was successful" date="2025-12-06T04:22:53.349" /><!-- duration: 3ms -->
+        </step><!-- duration: 157057ms -->
+      </step><!-- duration: 158731ms -->

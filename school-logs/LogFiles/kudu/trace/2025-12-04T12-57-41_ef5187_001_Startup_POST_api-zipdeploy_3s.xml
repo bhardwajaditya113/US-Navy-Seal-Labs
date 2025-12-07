@@ -1,0 +1,5 @@
+<step title="Startup Request" date="2025-12-04T12:57:41.492" instance="ef5187" url="/api/zipdeploy?isAsync=true&amp;deployer=GITHUB_ZIP_DEPLOY&amp;message=%7B%22type%22%3A%22deployment%22%2C%22sha%22%3A%22385c1eed727d8eb501924ea98b3bd2af5731bf5e%22%2C%22repoName%22%3A%22bhardwajaditya113%2Fcompany_website%22%2C%22actor%22%3A%22bhardwajaditya113%22%2C%22slotName%22%3A%22production%22%2C%22commitMessage%22%3A%22%22%7D" method="POST" type="request" pid="782,1,7" ScmType="None" >
+  <step title="Cleanup Xml Logs" date="2025-12-04T12:57:41.894" >
+    <step title="Cleanup Infos" date="2025-12-04T12:57:42.647" totalFiles="288" totalCleanup="128" /><!-- duration: 586ms -->
+  </step><!-- duration: 2232ms -->
+</step><!-- duration: 2772ms -->

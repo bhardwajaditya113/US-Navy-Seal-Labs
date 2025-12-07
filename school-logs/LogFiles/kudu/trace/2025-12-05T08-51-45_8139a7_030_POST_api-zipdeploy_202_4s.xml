@@ -1,0 +1,14 @@
+<step title="Incoming Request" date="2025-12-05T08:51:45.665" instance="8139a7" url="/api/zipdeploy?isAsync=true&amp;deployer=VSTS_ZIP_DEPLOY" method="POST" type="request" pid="771,1,31" Host="infinityloop-school.scm.azurewebsites.net" User-Agent="VSTS_f79959b1-8d3e-47aa-b258-71fb22d16cb4_build_36_0" Authorization="Bea..." Content-Type="application/octet-stream" Cookie="ARRAffinity=8139a787ed67d85d008834f9e20dd5da873b6362890142eb44c112021f5b487b;Path=/;HttpOnly;Secure;Domain=infinityloop-school.scm.azurewebsites.net; ARRAffinitySameSite=8139a787ed67d85d008834f9e20dd5da873b6362890142eb44c112021f5b487b;Path=/;HttpOnly;SameSite=None;Secure;Domain=infinityloop-school.scm.azurewebsites.net" Transfer-Encoding="chunked" X-ARR-LOG-ID="cb4c4ab0-39d6-4bf7-b286-7c8c1b489b15" CLIENT-IP="52.172.134.241:53273" X-SITE-DEPLOYMENT-ID="infinityloop-school" WAS-DEFAULT-HOSTNAME="infinityloop-school.scm.azurewebsites.net" X-Forwarded-Proto="https" X-AppService-Proto="https" X-Forwarded-TlsVersion="1.3" X-WAWS-Unencoded-URL="/api/zipdeploy?isAsync=true&amp;deployer=VSTS_ZIP_DEPLOY" X-Client-IP="52.172.134.241" X-Client-Port="53273" >
+  <step title="ZipPushDeploy" date="2025-12-05T08:51:45.947" >
+    <step title="ZipDeploy. Extract zip." date="2025-12-05T08:51:45.986" /><!-- duration: 10ms -->
+    <step title="Starting PushDeployAsync" date="2025-12-05T08:51:46.015" /><!-- duration: 3ms -->
+    <step title="Writing artifact to /tmp/zipdeploy/cb60cc18-e66d-4687-a0fb-38cbfcd29964.zip" date="2025-12-05T08:51:46.037" >
+      <step title="Writing multipart request body to /tmp/zipdeploy/cb60cc18-e66d-4687-a0fb-38cbfcd29964.zip" date="2025-12-05T08:51:46.066" /><!-- duration: 4ms -->
+    </step><!-- duration: 3376ms -->
+    <step title="Start deployment in the background" date="2025-12-05T08:51:49.449" >
+      <step title="Acquiring Deployment Lock" date="2025-12-05T08:51:49.510" /><!-- duration: 5ms -->
+      <step title="Acquired Deployment Lock" date="2025-12-05T08:51:49.564" /><!-- duration: 5ms -->
+    </step><!-- duration: 245ms -->
+  </step><!-- duration: 3759ms -->
+  <step title="Outgoing response" date="2025-12-05T08:51:49.712" type="response" statusCode="202" statusText="Accepted" /><!-- duration: 3ms -->
+</step><!-- duration: 4052ms -->

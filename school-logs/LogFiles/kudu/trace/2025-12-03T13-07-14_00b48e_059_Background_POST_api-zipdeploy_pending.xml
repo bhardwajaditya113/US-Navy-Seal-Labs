@@ -1,0 +1,39 @@
+<step title="BackgroundTrace" date="2025-12-03T13:07:14.244" instance="00b48e" url="/api/zipdeploy" method="POST" >
+  <step title="Cleanup Xml Logs" date="2025-12-03T13:07:14.277" /><!-- duration: 412ms -->
+  <step title="Creating temporary deployment - FetchDeploymentManager" date="2025-12-03T13:07:15.645" /><!-- duration: 59ms -->
+  <step title="Creating temporary deployment" date="2025-12-03T13:07:15.731" /><!-- duration: 380ms -->
+  <step title="Performing fetch based deployment" date="2025-12-03T13:07:16.649" >
+    <step title="Cleaning up temp folders from previous zip deployments and extracting pushed zip file /tmp/zipdeploy/3c7058bf-5375-45d4-a618-250cc8f0f39f.zip (54.64 MB) to /tmp/zipdeploy/extracted" date="2025-12-03T13:07:18.882" >
+      <step title="ChmodRecursive Process exited with total time taken in ms: 390" date="2025-12-03T13:10:01.341" /><!-- duration: 88ms -->
+    </step><!-- duration: 162673ms -->
+    <step title="Deployment timer started" date="2025-12-03T13:10:03.840" >
+      <step title="DeploymentManager.Deploy(id:9d474599-9780-4f53-be78-3f4d677c8041)" date="2025-12-03T13:10:03.898" >
+        <step title="Collecting changeset information" date="2025-12-03T13:10:04.026" /><!-- duration: 1316ms -->
+        <step title="Updating submodules" date="2025-12-03T13:10:05.458" /><!-- duration: 1752ms -->
+        <step title="Determining deployment builder" date="2025-12-03T13:10:13.168" >
+          <step title="Builder is BasicBuilder" date="2025-12-03T13:10:14.070" /><!-- duration: 112ms -->
+        </step><!-- duration: 1064ms -->
+        <step title="PreDeployment: context.CleanOutputPath False" date="2025-12-03T13:10:14.863" >
+          <step title="PreDeployment: context.OutputPath /home/site/wwwroot" date="2025-12-03T13:10:15.318" >
+            <step title="Building" date="2025-12-03T13:10:15.695" >
+              <step title="Executing external process" date="2025-12-03T13:10:19.544" type="process" path="starter.sh" arguments="/opt/Kudu/Scripts/parallel_rsync.sh /tmp/zipdeploy/extracted /home/site/wwwroot 8 /tmp/ False True  " >
+                <step title="Cpu: rsync(2881,0.340s)+rsync(2859,0.270s)+rsync(2853,0.610s)+bash(2851,0.010s)+rsync(2889,0.330s)+rsync(2873,0.240s)+rsync(2865,1.460s)+bash(2852,0.010s)+rsync(2885,0.230s)+rsync(2867,0.210s)+rsync(2860,0.640s)+bash(2855,0.000s)+rsync(2883,0.250s)+rsync(2870,0.190s)+rsync(2864,0.760s)+bash(2857,0.010s)+rsync(2890,0.220s)+rsync(2871,0.270s)+rsync(2862,1.010s)+bash(2858,0.000s)+rsync(2888,0.210s)+rsync(2869,0.310s)+rsync(2866,0.890s)+bash(2861,0.000s)+rsync(2887,0.280s)+rsync(2874,0.310s)+rsync(2872,0.830s)+bash(2863,0.010s)+rsync(2886,0.170s)+rsync(2876,0.240s)+rsync(2875,0.770s)+bash(2868,0.010s)+xargs(2850,0.010s)+parallel_rsync.sh(2836,0.010s)=total(11.100s)" date="2025-12-03T13:11:34.619" /><!-- duration: 57ms -->
+                <step title="starter.sh: no io activity for 61s, prev-cpu=-1.000s, current-cpu=11.100s" date="2025-12-03T13:11:34.792" /><!-- duration: 54ms -->
+                <step title="Cpu: rsync(2881,0.730s)+rsync(2859,0.270s)+rsync(2853,1.070s)+bash(2851,0.010s)+rsync(2889,0.730s)+rsync(2873,0.240s)+rsync(2865,1.860s)+bash(2852,0.010s)+rsync(2885,0.690s)+rsync(2867,0.210s)+rsync(2860,0.840s)+bash(2855,0.000s)+rsync(2883,0.590s)+rsync(2870,0.190s)+rsync(2864,0.990s)+bash(2857,0.010s)+rsync(2890,0.680s)+rsync(2871,0.270s)+rsync(2862,1.210s)+bash(2858,0.000s)+rsync(2888,0.710s)+rsync(2869,0.310s)+rsync(2866,1.000s)+bash(2861,0.000s)+rsync(2887,0.780s)+rsync(2874,0.310s)+rsync(2872,0.990s)+bash(2863,0.010s)+rsync(2886,0.720s)+rsync(2876,0.240s)+rsync(2875,1.600s)+bash(2868,0.010s)+xargs(2850,0.010s)+parallel_rsync.sh(2836,0.010s)=total(17.290s)" date="2025-12-03T13:12:36.402" /><!-- duration: 48ms -->
+                <step title="starter.sh: no io activity for 122s, prev-cpu=11.100s, current-cpu=17.290s" date="2025-12-03T13:12:36.611" /><!-- duration: 105ms -->
+                <step title="Cpu: rsync(2881,1.300s)+rsync(2859,0.270s)+rsync(2853,1.600s)+bash(2851,0.010s)+rsync(2889,1.140s)+rsync(2873,0.240s)+rsync(2865,1.910s)+bash(2852,0.010s)+rsync(2885,1.210s)+rsync(2867,0.210s)+rsync(2860,1.060s)+bash(2855,0.000s)+rsync(2883,1.270s)+rsync(2870,0.190s)+rsync(2864,1.830s)+bash(2857,0.010s)+rsync(2890,1.170s)+rsync(2871,0.270s)+rsync(2862,1.350s)+bash(2858,0.000s)+rsync(2888,1.270s)+rsync(2869,0.310s)+rsync(2866,1.240s)+bash(2861,0.000s)+rsync(2887,1.360s)+rsync(2874,0.310s)+rsync(2872,1.350s)+bash(2863,0.010s)+rsync(2886,1.270s)+rsync(2876,0.240s)+rsync(2875,1.850s)+bash(2868,0.010s)+xargs(2850,0.010s)+parallel_rsync.sh(2836,0.010s)=total(24.290s)" date="2025-12-03T13:13:37.629" /><!-- duration: 38ms -->
+                <step title="starter.sh: no io activity for 184s, prev-cpu=17.290s, current-cpu=24.290s" date="2025-12-03T13:13:37.683" /><!-- duration: 24ms -->
+              </step><!-- duration: 233193ms -->
+              <step title="Triggering recycle (preview mode disabled)." date="2025-12-03T13:14:13.010" /><!-- duration: 13ms -->
+              <step title="Modified file to trigger a restart of the app container." date="2025-12-03T13:14:13.062" /><!-- duration: 5ms -->
+              <step title="Skip function trigger and logicapp sync because function is not enabled." date="2025-12-03T13:14:13.076" /><!-- duration: 6ms -->
+            </step><!-- duration: 238243ms -->
+          </step><!-- duration: 238646ms -->
+          <step title="Cleaning up temp files" date="2025-12-03T13:14:13.978" /><!-- duration: 48ms -->
+          <step title="Cleaning up temp files" date="2025-12-03T13:14:14.077" /><!-- duration: 508ms -->
+          <step title="Reloading status file with latest updates" date="2025-12-03T13:14:14.613" >
+            <step title="WebHooksManager.PublishEventAsync: PostDeployment" date="2025-12-03T13:14:14.620" /><!-- duration: 70ms -->
+          </step><!-- duration: 82ms -->
+          <step title="Cleaning up temporary deployment - fetch deployment was successful" date="2025-12-03T13:14:14.707" /><!-- duration: 6ms -->
+        </step><!-- duration: 239952ms -->
+      </step><!-- duration: 250976ms -->

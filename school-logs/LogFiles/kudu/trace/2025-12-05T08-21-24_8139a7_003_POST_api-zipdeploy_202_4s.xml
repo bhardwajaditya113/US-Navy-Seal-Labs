@@ -1,0 +1,20 @@
+<step title="Incoming Request" date="2025-12-05T08:21:24.140" instance="8139a7" url="/api/zipdeploy?isAsync=true&amp;deployer=VSTS_ZIP_DEPLOY" method="POST" type="request" pid="771,1,7" Host="infinityloop-school.scm.azurewebsites.net" User-Agent="VSTS_f79959b1-8d3e-47aa-b258-71fb22d16cb4_build_36_0" Authorization="Bea..." Content-Type="application/octet-stream" Cookie="ARRAffinity=8139a787ed67d85d008834f9e20dd5da873b6362890142eb44c112021f5b487b;Path=/;HttpOnly;Secure;Domain=infinityloop-school.scm.azurewebsites.net; ARRAffinitySameSite=8139a787ed67d85d008834f9e20dd5da873b6362890142eb44c112021f5b487b;Path=/;HttpOnly;SameSite=None;Secure;Domain=infinityloop-school.scm.azurewebsites.net" Transfer-Encoding="chunked" X-ARR-LOG-ID="09bb4536-4c79-4c35-ab91-f19b1e0cb0a9" CLIENT-IP="40.81.65.120:54337" X-SITE-DEPLOYMENT-ID="infinityloop-school" WAS-DEFAULT-HOSTNAME="infinityloop-school.scm.azurewebsites.net" X-Forwarded-Proto="https" X-AppService-Proto="https" X-Forwarded-TlsVersion="1.3" X-WAWS-Unencoded-URL="/api/zipdeploy?isAsync=true&amp;deployer=VSTS_ZIP_DEPLOY" X-Client-IP="40.81.65.120" X-Client-Port="54337" >
+  <step title="Cleanup Xml Logs" date="2025-12-05T08:21:24.150" >
+    <step title="Cleanup Infos" date="2025-12-05T08:21:24.234" totalFiles="389" totalCleanup="229" /><!-- duration: 7ms -->
+  </step><!-- duration: 92ms -->
+  <step title="ZipPushDeploy" date="2025-12-05T08:21:24.310" >
+    <step title="ZipDeploy. Extract zip." date="2025-12-05T08:21:24.317" /><!-- duration: 2ms -->
+    <step title="None repository commit" date="2025-12-05T08:21:24.325" >
+      <step title="Commit id: a8f46333-11eb-482d-aace-a81af542f768" date="2025-12-05T08:21:24.327" Message="N/A" AuthorName="N/A" AuthorEmail="N/A" /><!-- duration: 2ms -->
+    </step><!-- duration: 7ms -->
+    <step title="Starting PushDeployAsync" date="2025-12-05T08:21:24.336" /><!-- duration: 3ms -->
+    <step title="Writing artifact to /tmp/zipdeploy/bb7e2cec-75ea-4199-be7b-83ebeaf69e80.zip" date="2025-12-05T08:21:24.423" >
+      <step title="Writing multipart request body to /tmp/zipdeploy/bb7e2cec-75ea-4199-be7b-83ebeaf69e80.zip" date="2025-12-05T08:21:24.432" /><!-- duration: 10ms -->
+    </step><!-- duration: 3203ms -->
+    <step title="Start deployment in the background" date="2025-12-05T08:21:27.640" >
+      <step title="Acquiring Deployment Lock" date="2025-12-05T08:21:27.691" /><!-- duration: 2ms -->
+      <step title="Acquired Deployment Lock" date="2025-12-05T08:21:27.959" /><!-- duration: 19ms -->
+    </step><!-- duration: 472ms -->
+  </step><!-- duration: 3839ms -->
+  <step title="Outgoing response" date="2025-12-05T08:21:28.171" type="response" statusCode="202" statusText="Accepted" /><!-- duration: 3ms -->
+</step><!-- duration: 4036ms -->

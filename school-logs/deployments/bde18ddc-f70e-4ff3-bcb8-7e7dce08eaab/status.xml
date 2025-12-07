@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<deployment>
+  <id>bde18ddc-f70e-4ff3-bcb8-7e7dce08eaab</id>
+  <author>N/A</author>
+  <deployer>VSTS_ZIP_DEPLOY</deployer>
+  <authorEmail>N/A</authorEmail>
+  <message>Created via a push deployment</message>
+  <progress></progress>
+  <status>Success</status>
+  <statusText></statusText>
+  <lastSuccessEndTime>2025-12-05T08:54:29.3385629Z</lastSuccessEndTime>
+  <receivedTime>2025-12-05T08:52:08.7915933Z</receivedTime>
+  <startTime>2025-12-05T08:52:10.401239Z</startTime>
+  <endTime>2025-12-05T08:54:29.3385629Z</endTime>
+  <complete>True</complete>
+  <is_temp>False</is_temp>
+  <is_readonly>True</is_readonly>
+  <buildSummary />
+</deployment>

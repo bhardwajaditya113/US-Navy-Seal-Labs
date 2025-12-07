@@ -1,0 +1,7 @@
+<step title="BackgroundTrace" date="2025-12-03T14:05:06.245" instance="00b48e" url="/api/zipdeploy" method="POST" >
+  <step title="Cleanup Xml Logs" date="2025-12-03T14:05:06.528" >
+    <step title="Cleanup Infos" date="2025-12-03T14:05:06.961" totalFiles="269" totalCleanup="109" /><!-- duration: 130ms -->
+  </step><!-- duration: 789ms -->
+  <step title="Error occurred" date="2025-12-03T14:05:08.670" type="error" text="The &apos;Performing continuous deployment&apos; operation conflicts with the pending &apos;Deployment&apos; operation started at 12/03/2025 13:30:28.  Please retry operation later." stackTrace="   at Kudu.Contracts.Infrastructure.LockExtensions.LockOperation(IOperationLock lockObj, Action operation, String operationName, TimeSpan timeout) in /tmp/KuduLite/Kudu.Contracts/Infrastructure/LockExtensions.cs:line 51
+   at Kudu.Core.Deployment.FetchDeploymentManager.&lt;&gt;c__DisplayClass22_0.&lt;PerformBackgroundDeployment&gt;b__1() in /tmp/KuduLite/Kudu.Core/Deployment/FetchDeploymentManager.cs:line 393" /><!-- duration: 292ms -->
+</step><!-- duration: 3283ms -->
