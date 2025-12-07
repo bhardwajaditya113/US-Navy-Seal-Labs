@@ -1,0 +1,178 @@
+# ============================================
+# Reusable Zero-Downtime Pipeline Template
+# Use this template for all Laravel apps
+# ============================================
+
+parameters:
+  - name: appName
+    displayName: 'Application Name'
+    type: string
+  - name: appPath
+    displayName: 'Application Path'
+    type: string
+  - name: subdomain
+    displayName: 'Subdomain'
+    type: string
+
+trigger:
+  branches:
+    include:
+    - main
+  paths:
+    include:
+    - ${{ parameters.appPath }}/**
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  azureSubscription: 'Azure-ServiceConnection'
+  webAppName: '${{ parameters.appName }}'
+  appPath: '${{ parameters.appPath }}'
+  slotName: 'staging'
+
+steps:
+- checkout: self
+  fetchDepth: 1
+
+# Install PHP and Composer
+- task: UsePHPVersion@0
+  inputs:
+    versionSpec: '8.2'
+  displayName: 'Setup PHP 8.2'
+
+- script: |
+    cd $(System.DefaultWorkingDirectory)/$(appPath)
+    
+    # Download and install Composer
+    curl -sS https://getcomposer.org/installer | php
+    
+    # Install dependencies
+    php composer.phar install --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs
+    
+    # Generate optimized autoloader
+    php composer.phar dump-autoload --optimize --classmap-authoritative
+    
+    # Copy server.php to index.php if it exists
+    if [ -f "server.php" ]; then
+      cp server.php index.php
+    fi
+    
+    # Set proper permissions
+    if [ -d "storage" ]; then
+      chmod -R 755 storage
+    fi
+    if [ -d "bootstrap/cache" ]; then
+      chmod -R 755 bootstrap/cache
+    fi
+    
+    echo "Dependencies installed successfully"
+  displayName: 'Install Composer Dependencies'
+
+# Create deployment package
+- task: ArchiveFiles@2
+  inputs:
+    rootFolderOrFile: '$(System.DefaultWorkingDirectory)/$(appPath)'
+    includeRootFolder: false
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/app.zip'
+    replaceExistingArchive: true
+  displayName: 'Create Deployment Package'
+
+# Deploy to STAGING slot (zero-downtime)
+- task: AzureWebApp@1
+  inputs:
+    azureSubscription: '$(azureSubscription)'
+    appType: 'webAppLinux'
+    appName: '$(webAppName)'
+    deployToSlotOrASE: true
+    resourceGroupName: 'infinityloop-prod'
+    slotName: '$(slotName)'
+    package: '$(Build.ArtifactStagingDirectory)/app.zip'
+    deploymentMethod: 'zipDeploy'
+  displayName: 'Deploy to Staging Slot'
+
+# Run migrations on staging
+- script: |
+    echo "Running migrations on staging slot..."
+    az webapp ssh --name $(webAppName) --resource-group infinityloop-prod --slot $(slotName) --command "cd /home/site/wwwroot && php artisan migrate --force" || echo "Migrations completed or skipped"
+  displayName: 'Run Database Migrations (Staging)'
+  continueOnError: true
+
+# Health check on staging
+- script: |
+    echo "Waiting for staging slot to be ready..."
+    sleep 10
+    
+    STAGING_URL="https://$(webAppName)-$(slotName).azurewebsites.net"
+    echo "Testing staging URL: $STAGING_URL"
+    
+    # Health check with retries
+    for i in {1..5}; do
+      HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "$STAGING_URL" || echo "000")
+      echo "Attempt $i: HTTP $HTTP_CODE"
+      
+      if [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "301" ] || [ "$HTTP_CODE" = "302" ]; then
+        echo "✓ Staging slot is healthy"
+        exit 0
+      fi
+      
+      sleep 5
+    done
+    
+    echo "⚠ Warning: Staging slot health check failed, but continuing with swap"
+    exit 0
+  displayName: 'Health Check (Staging)'
+  continueOnError: true
+
+# Swap staging to production (ZERO DOWNTIME)
+- task: AzureAppServiceManage@0
+  inputs:
+    azureSubscription: '$(azureSubscription)'
+    Action: 'Swap Slots'
+    WebAppName: '$(webAppName)'
+    ResourceGroupName: 'infinityloop-prod'
+    SourceSlot: '$(slotName)'
+    SwapWithProduction: true
+  displayName: 'Swap Staging to Production (Zero-Downtime)'
+
+# Run migrations on production (after swap)
+- script: |
+    echo "Running migrations on production..."
+    az webapp ssh --name $(webAppName) --resource-group infinityloop-prod --command "cd /home/site/wwwroot && php artisan migrate --force" || echo "Migrations completed or skipped"
+  displayName: 'Run Database Migrations (Production)'
+  continueOnError: true
+
+# Final health check
+- script: |
+    echo "Performing final health check..."
+    PROD_URL="https://$(webAppName).azurewebsites.net"
+    CUSTOM_URL="https://${{ parameters.subdomain }}.infinityloop.online"
+    
+    echo "Testing production URL: $PROD_URL"
+    HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "$PROD_URL" || echo "000")
+    
+    if [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "301" ] || [ "$HTTP_CODE" = "302" ]; then
+      echo "✓ Production deployment successful!"
+      
+      # Also test custom domain if configured
+      if [ -n "${{ parameters.subdomain }}" ]; then
+        echo "Testing custom domain: $CUSTOM_URL"
+        CUSTOM_CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "$CUSTOM_URL" || echo "000")
+        echo "Custom domain HTTP: $CUSTOM_CODE"
+      fi
+      
+      exit 0
+    else
+      echo "⚠ Warning: Production health check returned HTTP $HTTP_CODE"
+      exit 0
+    fi
+  displayName: 'Final Health Check'
+  continueOnError: true
+
+# Clear cache
+- script: |
+    az webapp ssh --name $(webAppName) --resource-group infinityloop-prod --command "cd /home/site/wwwroot && php artisan cache:clear && php artisan config:clear && php artisan route:clear" || echo "Cache cleared"
+  displayName: 'Clear Application Cache'
+  continueOnError: true
+

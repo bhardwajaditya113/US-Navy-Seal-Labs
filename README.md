@@ -38,16 +38,32 @@ This deployment package contains everything you need to deploy **13 full-stack a
 
 ---
 
+## 🚀 Quick Start
+
+**👉 START HERE: [START_HERE_AZURE.md](./START_HERE_AZURE.md)**
+
+This is your complete guide to deploying all applications with optimal cost management and zero-downtime deployments.
+
 ## 📁 Package Contents
 
 ```
-azure/
-├── README.md                           ← You are here
-├── QUICK_START_GUIDE.md               ← Start here! (1-hour deployment)
-├── AZURE_DEPLOYMENT_STRATEGY.md        ← Complete architecture guide
-├── DNS_CONFIGURATION_GUIDE.md          ← Domain setup instructions
-├── APPLICATION_DEPLOYMENT_GUIDE.md     ← Detailed deployment steps
-├── COST_OPTIMIZATION_GUIDE.md          ← Reduce costs to $15-20/month
+company_website/
+├── START_HERE_AZURE.md                 ← ⭐ START HERE - Complete guide
+├── QUICK_START_AZURE.md                 ← Detailed step-by-step
+├── local-dev-workflow.md                ← Daily development workflow
+├── azure-deployment-summary.md          ← Architecture & summary
+├── README.md                            ← You are here
+├── 1-reset-azure.ps1                    ← Delete all resources
+├── 2-deploy-infrastructure.ps1          ← Create Azure resources
+├── 3-configure-domains.ps1              ← Configure domains & SSL
+├── 4-deploy-apps.ps1                    ← Deploy applications
+├── 5-setup-cicd.ps1                     ← Set up CI/CD pipelines
+├── 6-verify-deployment.ps1              ← Verify deployment
+├── azure-pipelines/                     ← CI/CD pipeline files
+│   ├── api-pipeline-zero-downtime.yml
+│   ├── template-zero-downtime.yml
+│   └── ... (11 pipeline files)
+├── COST_OPTIMIZATION_GUIDE.md           ← Reduce costs further
 ├── deploy-all-apps.ps1                 ← Main infrastructure script
 ├── deploy-laravel-apps.ps1             ← Laravel apps deployment script
 └── [Your 13 application folders]       ← Source code

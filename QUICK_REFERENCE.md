@@ -1,95 +1,299 @@
-# 🚀 INFINITYLOOP - QUICK REFERENCE CARD
+# 📋 Quick Reference Card
 
-## YOUR LIVE APPLICATIONS
+## Essential Commands
 
-### 🔗 Application URLs (Currently on Azure Default Domains)
-1. **Company API**: https://infinityloop-api.azurewebsites.net
-2. **Directory**: https://infinityloop-directory.azurewebsites.net  
-3. **Hotel**: https://infinityloop-hotel.azurewebsites.net
-4. **Jobs**: https://infinityloop-jobs.azurewebsites.net
-5. **LMS**: https://infinityloop-lms.azurewebsites.net
-6. **Marketplace**: https://infinityloop-marketplace.azurewebsites.net
-7. **Food**: https://infinityloop-food.azurewebsites.net
-8. **News**: https://infinityloop-news.azurewebsites.net
-9. **Charity**: https://infinityloop-charity.azurewebsites.net
-10. **POS**: https://infinityloop-pos.azurewebsites.net
-11. **School**: https://infinityloop-school.azurewebsites.net
-12. **Search**: https://infinityloop-search.azurewebsites.net
-13. **Frontend**: https://ashy-ocean-0c236150f.3.azurestaticapps.net
-
----
-
-## 💰 COST SUMMARY
-- **Current**: $27-33/month
-- **Runway**: 30-37 months (~3 years)
-- **Optimizable to**: $15-20/month (50-66 months)
-
----
-
-## 🔐 DATABASE ACCESS
-- **Host**: infinityloop-mysql.mysql.database.azure.com
-- **User**: adminuser
-- **Pass**: InfinityLoop2025!
-- **Port**: 3306
-
----
-
-## ⚡ MOST USEFUL COMMANDS
-
-### Check App Status
-```powershell
-az webapp list --resource-group infinityloop-prod --query "[].{Name:name, State:state}" --output table
+### Azure CLI Login & Setup
+```bash
+az login
+az account set --subscription "YOUR-SUBSCRIPTION-ID"
+az account show  # Verify current subscription
 ```
 
-### Restart an App
+### Master Setup (All-in-One)
 ```powershell
-az webapp restart --resource-group infinityloop-prod --name infinityloop-api
+.\0-master-setup.ps1 `
+    -SubscriptionId "YOUR-SUB-ID" `
+    -MySQLPassword "YourSecurePassword123!"
+```
+
+### Individual Steps
+```powershell
+# Step 1: Reset Azure
+.\1-reset-azure.ps1 -SubscriptionId "YOUR-SUB-ID"
+
+# Step 2: Deploy Infrastructure
+.\2-deploy-infrastructure.ps1 -SubscriptionId "YOUR-SUB-ID" -MySQLPassword "Pass123!"
+
+# Step 3: Configure Domains
+.\3-configure-domains.ps1
+
+# Step 4: Deploy Apps
+.\4-deploy-apps.ps1
+
+# Step 5: Generate Pipelines
+.\generate-all-pipelines.ps1
+
+# Step 6: Verify
+.\6-verify-deployment.ps1
+```
+
+---
+
+## Application URLs
+
+| App | Production URL | Custom Domain |
+|-----|---------------|---------------|
+| Frontend | Static Web App | infinityloop.online |
+| API | infinityloop-api.azurewebsites.net | api.infinityloop.online |
+| Directory | infinityloop-directory.azurewebsites.net | directory.infinityloop.online |
+| Hotel | infinityloop-hotel.azurewebsites.net | hotel.infinityloop.online |
+| Jobs | infinityloop-jobs.azurewebsites.net | jobs.infinityloop.online |
+| LMS | infinityloop-lms.azurewebsites.net | lms.infinityloop.online |
+| Marketplace | infinityloop-marketplace.azurewebsites.net | marketplace.infinityloop.online |
+| Food | infinityloop-food.azurewebsites.net | food.infinityloop.online |
+| News | infinityloop-news.azurewebsites.net | news.infinityloop.online |
+| Charity | infinityloop-charity.azurewebsites.net | charity.infinityloop.online |
+| POS | infinityloop-pos.azurewebsites.net | pos.infinityloop.online |
+| School | infinityloop-school.azurewebsites.net | school.infinityloop.online |
+
+---
+
+## Monitoring Commands
+
+### Check Costs
+```bash
+# Last 7 days
+az consumption usage list \
+  --start-date $(date -d '7 days ago' +%Y-%m-%d) \
+  --end-date $(date +%Y-%m-%d)
+
+# Last 30 days
+az consumption usage list \
+  --start-date $(date -d '30 days ago' +%Y-%m-%d) \
+  --end-date $(date +%Y-%m-%d)
 ```
 
 ### View Logs
-```powershell
-az webapp log tail --resource-group infinityloop-prod --name infinityloop-api
+```bash
+# Real-time logs
+az webapp log tail \
+  --name infinityloop-api \
+  --resource-group infinityloop-prod
+
+# Download logs
+az webapp log download \
+  --name infinityloop-api \
+  --resource-group infinityloop-prod
 ```
 
-### Check Costs
-```powershell
-az consumption usage list --start-date (Get-Date).AddDays(-7).ToString("yyyy-MM-dd")
+### Check App Status
+```bash
+# App status
+az webapp show \
+  --name infinityloop-api \
+  --resource-group infinityloop-prod \
+  --query "state" -o tsv
+
+# List all apps
+az webapp list \
+  --resource-group infinityloop-prod \
+  --query "[].{Name:name, State:state, URL:defaultHostName}" -o table
 ```
 
-### SSH into App
-```powershell
-az webapp ssh --resource-group infinityloop-prod --name infinityloop-api
+### Restart App
+```bash
+az webapp restart \
+  --name infinityloop-api \
+  --resource-group infinityloop-prod
 ```
 
 ---
 
-## 📋 IMMEDIATE TODO
+## Database Commands
 
-1. **Configure DNS** at your domain registrar (infinityloop.online):
-   - Add 12 CNAME records pointing to .azurewebsites.net URLs
-   - Add 1 CNAME for www → static web app
-   
-2. **Wait for DNS propagation** (2-48 hours, usually 2-4 hours)
+### Connect to MySQL
+```bash
+az mysql flexible-server connect \
+  --name infinityloop-mysql \
+  --resource-group infinityloop-prod \
+  --admin-user adminuser
+```
 
-3. **Bind custom domains** in Azure (commands in FINAL_STATUS_REPORT.md)
+### List Databases
+```bash
+az mysql flexible-server db list \
+  --server-name infinityloop-mysql \
+  --resource-group infinityloop-prod
+```
 
-4. **Enable HTTPS-only** for all apps
-
-5. **Test all applications**
+### Backup Database
+```bash
+az mysql flexible-server backup list \
+  --resource-group infinityloop-prod \
+  --server-name infinityloop-mysql
+```
 
 ---
 
-## 📞 SUPPORT RESOURCES
+## Deployment Commands
 
-- **Azure Portal**: https://portal.azure.com
-- **Resource Group**: infinityloop-prod
-- **Subscription**: 5bfb57d7-6c49-41e5-970b-c1afccb1bad3
-- **Documentation**: See FINAL_STATUS_REPORT.md
+### Manual Deployment
+```bash
+# Create ZIP
+cd company_website/Project/backend
+zip -r deploy.zip .
+
+# Deploy to staging
+az webapp deployment source config-zip \
+  --resource-group infinityloop-prod \
+  --name infinityloop-api \
+  --slot staging \
+  --src deploy.zip
+
+# Swap to production
+az webapp deployment slot swap \
+  --resource-group infinityloop-prod \
+  --name infinityloop-api \
+  --slot staging \
+  --target-slot production
+```
+
+### Run Migrations
+```bash
+az webapp ssh \
+  --name infinityloop-api \
+  --resource-group infinityloop-prod \
+  --command "cd /home/site/wwwroot && php artisan migrate --force"
+```
+
+### Clear Cache
+```bash
+az webapp ssh \
+  --name infinityloop-api \
+  --resource-group infinityloop-prod \
+  --command "cd /home/site/wwwroot && php artisan cache:clear && php artisan config:clear"
+```
 
 ---
 
-## ✅ DEPLOYMENT STATUS: COMPLETE
+## Git Workflow
 
-All 13 applications are **LIVE** and **OPERATIONAL**!
+### Daily Development
+```bash
+# Work locally
+cd company_website/Project/backend
+# Make changes
+php artisan serve  # Test locally
 
-🎉 **Congratulations on your successful Azure deployment!**
+# Commit and push
+git add .
+git commit -m "Your changes"
+git push origin main
+
+# Pipeline automatically deploys in 5-10 minutes!
+```
+
+### Check Deployment Status
+```bash
+# View deployment history
+az webapp deployment list \
+  --name infinityloop-api \
+  --resource-group infinityloop-prod
+
+# View active deployment
+az webapp deployment show \
+  --name infinityloop-api \
+  --resource-group infinityloop-prod
+```
+
+---
+
+## Troubleshooting
+
+### App Not Responding
+```bash
+# Check status
+az webapp show --name infinityloop-api --resource-group infinityloop-prod
+
+# Restart
+az webapp restart --name infinityloop-api --resource-group infinityloop-prod
+
+# Check logs
+az webapp log tail --name infinityloop-api --resource-group infinityloop-prod
+```
+
+### Database Connection Issues
+```bash
+# Check firewall rules
+az mysql flexible-server firewall-rule list \
+  --resource-group infinityloop-prod \
+  --name infinityloop-mysql
+
+# Check app settings
+az webapp config appsettings list \
+  --name infinityloop-api \
+  --resource-group infinityloop-prod
+```
+
+### High Costs
+```bash
+# Check costs
+az consumption usage list \
+  --start-date $(date -d '30 days ago' +%Y-%m-%d)
+
+# Check resource usage
+az monitor metrics list \
+  --resource /subscriptions/YOUR-SUB/resourceGroups/infinityloop-prod/providers/Microsoft.Web/sites/infinityloop-api
+```
+
+---
+
+## Important URLs
+
+- **Azure Portal:** https://portal.azure.com
+- **Azure DevOps:** https://dev.azure.com/infinityloop-devops
+- **Cost Management:** https://portal.azure.com/#blade/Microsoft_Azure_CostManagement
+- **App Services:** https://portal.azure.com/#blade/HubsExtension/BrowseResource/resourceType/Microsoft.Web%2Fsites
+
+---
+
+## Configuration Files
+
+- `azure-config.json` - Infrastructure configuration
+- `dns-config.json` - DNS records configuration
+- `azure-pipelines/*.yml` - CI/CD pipeline files
+
+---
+
+## Quick Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| App not deploying | Check Azure DevOps pipeline logs |
+| DNS not working | Wait 24-48 hours, verify DNS records |
+| SSL not working | Wait 24-48 hours for auto-provisioning |
+| High costs | Check Cost Management dashboard |
+| Database error | Verify firewall rules and credentials |
+| Pipeline failing | Check service connection in Azure DevOps |
+
+---
+
+## Cost Targets
+
+- **Target:** $18-23/month
+- **Alert at:** $25/month (50% of $50 budget)
+- **Warning at:** $40/month (80% of $50 budget)
+- **Critical at:** $50/month (100% of $50 budget)
+
+---
+
+## Support Resources
+
+- **Azure Docs:** https://docs.microsoft.com/azure
+- **Azure CLI Docs:** https://docs.microsoft.com/cli/azure
+- **Laravel Docs:** https://laravel.com/docs
+- **Stack Overflow:** https://stackoverflow.com/questions/tagged/azure
+
+---
+
+*Keep this reference handy for daily operations!*
