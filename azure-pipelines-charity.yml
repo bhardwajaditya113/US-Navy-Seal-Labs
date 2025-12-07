@@ -91,6 +91,9 @@ stages:
           steps:
           - download: current
             artifact: drop
+          steps:
+          - download: current
+            artifact: drop
           - task: AzureWebApp@1
             inputs:
               azureSubscription: 'Azure-ServiceConnection'
