@@ -59,6 +59,7 @@ stages:
         php artisan route:cache
         php artisan view:cache
       displayName: 'Configure Laravel Application'
+      continueOnError: true
       env:
         DB_HOST: $(DB_HOST)
         DB_USERNAME: $(DB_USERNAME)
