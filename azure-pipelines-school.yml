@@ -1,4 +1,4 @@
-﻿# Azure DevOps Pipeline - infinityloop-school
+# Azure DevOps Pipeline - infinityloop-school
 trigger:
   branches:
     include:
@@ -6,15 +6,15 @@ trigger:
     - master
   paths:
     include:
-    - 'school_erp/ERPschool/**'
+    - 'school_erp/school/**'
 
 pool:
   vmImage: 'ubuntu-latest'
 
 variables:
   appName: 'infinityloop-school'
-  appPath: 'school_erp/ERPschool'
-  databaseName: 'school_erp'
+  appPath: 'school_erp/school'
+  databaseName: 'school_db'
   phpVersion: '8.2'
 
 stages:
@@ -39,24 +39,72 @@ stages:
     
     - script: |
         cd $(appPath)
-        cat > .env << EOF
+        cat > .env << 'ENVEOF'
         APP_NAME="$(appName)"
         APP_ENV=production
         APP_KEY=
         APP_DEBUG=false
         APP_URL=https://$(appName).azurewebsites.net
-        
         DB_CONNECTION=mysql
         DB_HOST=127.0.0.1
         DB_PORT=3306
         DB_DATABASE=$(databaseName)
         DB_USERNAME=azure
         DB_PASSWORD=
-        EOF
-        
+        ENVEOF
         php artisan key:generate --force
         php artisan config:cache
         php artisan route:cache
         php artisan view:cache
       displayName: 'Configure Laravel Application'
-      continueOnError: true
+    
+    - task: ArchiveFiles@2
+      inputs:
+        rootFolderOrFile: '$(appPath)'
+        includeRootFolder: false
+        archiveType: 'zip'
+        archiveFile: '$(Build.ArtifactStagingDirectory)/$(appName).zip'
+        replaceExistingArchive: true
+      displayName: 'Create Deployment Package'
+    
+    - publish: $(Build.ArtifactStagingDirectory)/$(appName).zip
+      artifact: drop
+      displayName: 'Publish Artifact'
+
+- stage: Deploy
+  displayName: 'Deploy to Azure'
+  dependsOn: Build
+  condition: succeeded()
+  jobs:
+  - job: DeployJob
+    displayName: 'Deploy'
+    steps:
+    - download: current
+      artifact: drop
+    - task: AzureCLI@2
+      inputs:
+        azureSubscription: 'Azure-ServiceConnection'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          az webapp deploy --resource-group infinityloop-prod --name $(appName) --src-path $(Pipeline.Workspace)/drop/$(appName).zip --type zip
+          az webapp restart --name $(appName) --resource-group infinityloop-prod
+      displayName: 'Deploy to Azure App Service'
+
+- stage: Migrate
+  displayName: 'Run Database Migrations'
+  dependsOn: Deploy
+  condition: succeeded()
+  jobs:
+  - job: MigrateJob
+    displayName: 'Migrate Database'
+    steps:
+    - task: AzureCLI@2
+      inputs:
+        azureSubscription: 'Azure-ServiceConnection'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          echo "Running migrations for $(appName)..."
+          az webapp ssh --name $(appName) --resource-group infinityloop-prod --command "cd /home/site/wwwroot && php artisan migrate --force" || echo "Migration skipped"
+      displayName: 'Run Artisan Migrate'
