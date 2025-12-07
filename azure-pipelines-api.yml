@@ -47,11 +47,11 @@ stages:
         APP_URL=https://$(appName).azurewebsites.net
         
         DB_CONNECTION=mysql
-        DB_HOST=$(DB_HOST)
+        DB_HOST=${DB_HOST:-127.0.0.1}
         DB_PORT=3306
         DB_DATABASE=$(databaseName)
-        DB_USERNAME=$(DB_USERNAME)
-        DB_PASSWORD=$(DB_PASSWORD)
+        DB_USERNAME=${DB_USERNAME:-azure}
+        DB_PASSWORD=${DB_PASSWORD:-}
         EOF
         
         php artisan key:generate --force
