@@ -47,11 +47,11 @@ stages:
         APP_URL=https://$(appName).azurewebsites.net
         
         DB_CONNECTION=mysql
-        DB_HOST=${DB_HOST:-127.0.0.1}
+        DB_HOST=127.0.0.1
         DB_PORT=3306
         DB_DATABASE=$(databaseName)
-        DB_USERNAME=${DB_USERNAME:-azure}
-        DB_PASSWORD=${DB_PASSWORD:-}
+        DB_USERNAME=azure
+        DB_PASSWORD=
         EOF
         
         php artisan key:generate --force
@@ -60,67 +60,3 @@ stages:
         php artisan view:cache
       displayName: 'Configure Laravel Application'
       continueOnError: true
-      env:
-        DB_HOST: $(DB_HOST)
-        DB_USERNAME: $(DB_USERNAME)
-        DB_PASSWORD: $(DB_PASSWORD)
-    
-    - task: ArchiveFiles@2
-      inputs:
-        rootFolderOrFile: '$(appPath)'
-        includeRootFolder: false
-        archiveType: 'zip'
-        archiveFile: '$(Build.ArtifactStagingDirectory)/$(appName).zip'
-        replaceExistingArchive: true
-      displayName: 'Create Deployment Package'
-    
-    - publish: $(Build.ArtifactStagingDirectory)/$(appName).zip
-      artifact: drop
-      displayName: 'Publish Artifact'
-
-- stage: Deploy
-  displayName: 'Deploy to Azure'
-  dependsOn: Build
-  condition: succeeded()
-  jobs:
-  - job: DeployJob
-    displayName: 'Deploy'
-    steps:
-    - download: current
-      artifact: drop
-    steps:
-    - download: current
-      artifact: drop
-    - task: AzureWebApp@1
-      inputs:
-        azureSubscription: 'Azure-ServiceConnection'
-        appType: 'webAppLinux'
-        appName: '$(appName)'
-        package: '$(Pipeline.Workspace)/drop/$(appName).zip'
-        runtimeStack: 'PHP|8.2'
-      displayName: 'Deploy to Azure App Service'
-          
-    - task: AzureAppServiceManage@0
-      inputs:
-        azureSubscription: 'Azure-ServiceConnection'
-        Action: 'Restart Azure App Service'
-        WebAppName: '$(appName)'
-      displayName: 'Restart App Service'
-
-- stage: Migrate
-  displayName: 'Run Database Migrations'
-  dependsOn: Deploy
-  condition: succeeded()
-  jobs:
-  - job: MigrateJob
-    displayName: 'Migrate Database'
-    steps:
-    - task: AzureCLI@2
-      inputs:
-        azureSubscription: 'Azure-ServiceConnection'
-        scriptType: 'bash'
-        scriptLocation: 'inlineScript'
-        inlineScript: |
-          echo "Running migrations for $(appName)..."
-          az webapp ssh --name $(appName) --resource-group infinityloop-prod --command "cd /home/site/wwwroot && php artisan migrate --force"
-      displayName: 'Run Artisan Migrate'
