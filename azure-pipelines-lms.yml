@@ -13,7 +13,7 @@ pool:
 
 variables:
   appName: 'infinityloop-lms'
-  appPath: 'lms_marketplace/source code/backend'
+  appPath: 'lms_marketplace/source code'
   databaseName: 'lms_marketplace'
 
 stages:

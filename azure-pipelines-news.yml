@@ -13,7 +13,7 @@ pool:
 
 variables:
   appName: 'infinityloop-news'
-  appPath: 'news_portal/backend'
+  appPath: 'news_portal/main_files'
   databaseName: 'news_portal'
 
 stages:

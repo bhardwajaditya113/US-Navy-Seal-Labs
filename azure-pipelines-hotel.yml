@@ -13,7 +13,7 @@ pool:
 
 variables:
   appName: 'infinityloop-hotel'
-  appPath: 'hotel_booking_reservation_system/backend'
+  appPath: 'hotel_booking_reservation_system/hotel'
   databaseName: 'hotel_booking'
 
 stages:

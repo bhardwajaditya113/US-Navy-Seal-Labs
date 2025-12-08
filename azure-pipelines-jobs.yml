@@ -13,7 +13,7 @@ pool:
 
 variables:
   appName: 'infinityloop-jobs'
-  appPath: 'job_portal/source code/backend'
+  appPath: 'job_portal/source code'
   databaseName: 'job_portal'
 
 stages:

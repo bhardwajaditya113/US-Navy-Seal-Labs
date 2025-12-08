@@ -13,7 +13,7 @@ pool:
 
 variables:
   appName: 'infinityloop-pos'
-  appPath: 'pos_system/backend'
+  appPath: 'pos_system/pos'
   databaseName: 'pos_system'
 
 stages:

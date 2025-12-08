@@ -13,7 +13,7 @@ pool:
 
 variables:
   appName: 'infinityloop-charity'
-  appPath: 'non_profit_charity_website/backend'
+  appPath: 'non_profit_charity_website/charity_project'
   databaseName: 'charity_website'
 
 stages:
