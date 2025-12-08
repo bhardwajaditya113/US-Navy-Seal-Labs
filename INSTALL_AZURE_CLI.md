@@ -36,3 +36,4 @@ az account show
 ./deploy-now.sh
 ```
 
+

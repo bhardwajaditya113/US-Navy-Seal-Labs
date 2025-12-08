@@ -25,3 +25,4 @@ echo ""
 echo "App Service Plan:"
 az appservice plan list --resource-group infinityloop-prod --query "[].{Name:name, SKU:sku.name, Location:location}" -o table 2>/dev/null || echo "No App Service Plan found yet"
 
+
