@@ -24,10 +24,6 @@ stages:
   - job: BuildJob
     displayName: 'Build'
     steps:
-    - task: UsePhpVersion@1
-      inputs:
-        versionSpec: $(phpVersion)
-      displayName: 'Setup PHP $(phpVersion)'
     
     - script: |
         cd $(appPath)
