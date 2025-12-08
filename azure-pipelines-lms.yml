@@ -36,7 +36,7 @@ stages:
 
     
     - script: |
-        cd $(appPath)
+        cd "$(appPath)"
         php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
         php composer-setup.php --quiet
         rm composer-setup.php
@@ -44,7 +44,7 @@ stages:
       displayName: 'Install Composer Dependencies'
     
     - script: |
-        cd $(appPath)
+        cd "$(appPath)"
         cat > .env << 'ENVEOF'
         APP_NAME="$(appName)"
         APP_ENV=production
