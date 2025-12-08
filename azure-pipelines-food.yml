@@ -95,7 +95,7 @@ stages:
       inputs:
         azureSubscription: 'Azure-ServiceConnection'
         appType: 'webAppLinux'
-        appName: '$(appName)'
-        package: '$(Pipeline.Workspace)/drop/$(appName).zip'
+        appName: 'infinityloop-food'
+        package: '$(Pipeline.Workspace)/drop/infinityloop-food.zip'
         runtimeStack: 'PHP|8.2'
       displayName: 'Deploy to Azure App Service'
