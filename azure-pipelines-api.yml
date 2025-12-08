@@ -87,11 +87,11 @@ stages:
     steps:
     - download: current
       artifact: drop
-    - task: AzureCLI@2
+    - task: AzureWebApp@1
       inputs:
         azureSubscription: 'Azure-ServiceConnection'
-        scriptType: 'bash'
-        scriptLocation: 'inlineScript'
+        
+        
         inlineScript: |
           az webapp deploy --resource-group infinityloop-prod --name $(appName) --src-path $(Pipeline.Workspace)/drop/$(appName).zip --type zip
           az webapp restart --name $(appName) --resource-group infinityloop-prod
@@ -105,11 +105,11 @@ stages:
   - job: MigrateJob
     displayName: 'Migrate Database'
     steps:
-    - task: AzureCLI@2
+    - task: AzureWebApp@1
       inputs:
         azureSubscription: 'Azure-ServiceConnection'
-        scriptType: 'bash'
-        scriptLocation: 'inlineScript'
+        
+        
         inlineScript: |
           echo "Running migrations for $(appName)..."
           az webapp ssh --name $(appName) --resource-group infinityloop-prod --command "cd /home/site/wwwroot && php artisan migrate --force" || echo "Migration skipped"
