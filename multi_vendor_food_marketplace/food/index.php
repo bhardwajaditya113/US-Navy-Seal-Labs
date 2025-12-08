@@ -1,17 +1,17 @@
 <?php
 /**
- * Laravel - A PHP Framework For Web Artisans
- * Loader script for Azure App Service
+ * Laravel Bootstrap for Azure App Service
+ * This file redirects all requests to Laravel's public/index.php
  */
 
-// Redirect to public folder
 $uri = urldecode(
-    parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)
+    parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/'
 );
 
-// Serve static files directly
-if ($uri !== '/' && file_exists(__DIR__.'/public'.$uri)) {
-    return false;
+// If request is for a file that exists in public, serve it
+$publicPath = __DIR__.'/public'.$uri;
+if ($uri !== '/' && file_exists($publicPath) && !is_dir($publicPath)) {
+    return false; // Let web server handle it
 }
 
 // Bootstrap Laravel
