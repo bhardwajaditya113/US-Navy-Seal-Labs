@@ -40,7 +40,7 @@ stages:
         php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
         php composer-setup.php --quiet
         rm composer-setup.php
-        php composer.phar install --no-dev --optimize-autoloader --no-interaction --no-scripts || php composer.phar install --no-dev --optimize-autoloader --no-interaction
+        php composer.phar install --no-dev --optimize-autoloader --no-interaction --no-scripts
       displayName: 'Install Composer Dependencies'
     
     - script: |
